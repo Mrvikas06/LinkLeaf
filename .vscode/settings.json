@@ -1,7 +1,6 @@
 {
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.patterns": {
-    "package.json": "pnpm-lock.yaml, pnpm-workspace.yaml, next.config.ts, next-env.d.ts, postcss.config.mjs, eslint.config.mjs, .prettierignore, vitest.config.ts, .env.example, .gitignore, .gitattributes",
-    "tsconfig.json": "tsconfig.tsbuildinfo"
+    "package.json": "pnpm-lock.yaml, pnpm-workspace.yaml, .prettierignore, .env.example, .gitignore, .gitattributes"
   }
 }

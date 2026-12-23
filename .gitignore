@@ -1,5 +1,6 @@
 # Dependencies
 /node_modules
+apps/*/node_modules
 /.pnp
 .pnp.*
 .yarn/*
@@ -15,6 +16,7 @@
 
 # Next.js
 /.next/
+apps/*/.next/
 /out/
 
 # Production
