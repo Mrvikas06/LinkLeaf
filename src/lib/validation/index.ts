@@ -1,1 +1,1 @@
-export const VALIDATION_READY = false;
+export { envSchema, parseEnv, type AppEnv } from './env';
