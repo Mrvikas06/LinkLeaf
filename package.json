@@ -38,5 +38,12 @@
     "typescript": "^5.8.0",
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^3.2.0"
+  },
+  "prettier": {
+    "semi": true,
+    "singleQuote": true,
+    "trailingComma": "all",
+    "printWidth": 100,
+    "tabWidth": 2
   }
 }
