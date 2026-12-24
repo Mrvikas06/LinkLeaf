@@ -7,6 +7,7 @@ export type ButtonSize = 'md' | 'sm';
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  loading?: boolean;
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
@@ -26,13 +27,30 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
  * Editorial button supporting Section 5 variants and accessible touch targets.
  */
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = 'primary', size = 'md', type = 'button', ...props }, ref) => {
+  (
+    {
+      className,
+      variant = 'primary',
+      size = 'md',
+      type = 'button',
+      loading = false,
+      disabled,
+      children,
+      ...props
+    },
+    ref,
+  ) => {
+    const isDisabled = Boolean(disabled || loading);
+
     return (
       <button
         ref={ref}
         type={type}
+        disabled={isDisabled}
+        aria-busy={loading || undefined}
         className={cn(
           'inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] font-semibold',
+          'transition-transform duration-200 ease-out hover:-rotate-[1.5deg] active:translate-y-[1px]',
           'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
           'disabled:pointer-events-none disabled:opacity-50',
           VARIANT_CLASSES[variant],
@@ -40,7 +58,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           className,
         )}
         {...props}
-      />
+      >
+        {loading && (
+          <span
+            aria-hidden="true"
+            className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+          />
+        )}
+        {children}
+      </button>
     );
   },
 );
