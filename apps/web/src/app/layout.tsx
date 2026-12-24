@@ -38,7 +38,9 @@ export default function RootLayout({
       className={`${newsreader.variable} ${instrumentSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="antialiased">{children}</body>
+      <body className="min-h-screen bg-[var(--color-bg)] font-sans text-[var(--color-text)] antialiased">
+        {children}
+      </body>
     </html>
   );
 }
