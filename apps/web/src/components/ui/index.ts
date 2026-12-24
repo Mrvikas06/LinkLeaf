@@ -1,1 +1,1 @@
-export const UI_COMPONENTS_READY = false;
+export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './button';
