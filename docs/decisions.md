@@ -2,12 +2,20 @@
 
 ## Day 1: Project Setup
 
-- **Package manager**: `pnpm` (`12.30.1`) with `pnpm-workspace.yaml` (`allowBuilds` for `esbuild` and `sharp`).
+- **Package manager**: `pnpm` (`12.30.1`) with `pnpm-workspace.yaml` (`packages: ['apps/*']`, `allowBuilds` for `esbuild` and `sharp`).
+- **Workspace layout**: Next.js web application lives in `apps/web/` with root scripts delegating via `pnpm --filter web`.
 - **Framework & Language**: Next.js 16 (App Router, Turbopack dev) with TypeScript `strict: true` and `noUncheckedIndexedAccess: true`.
-- **Styling**: Tailwind CSS v4 via `@tailwindcss/postcss` and `@import 'tailwindcss'` in `src/app/globals.css`.
+- **Styling**: Tailwind CSS v4 via `@tailwindcss/postcss` and `@import 'tailwindcss'` in `apps/web/src/app/globals.css`.
 - **Routing**: Section 3 route groups `(marketing)`, `(auth)`, `(app)`, dynamic `[username]`, and `api/` routes.
 - **Linting & Formatting**: ESLint 9 flat config (`eslint-config-next/core-web-vitals`, `eslint-config-next/typescript`, `eslint-config-prettier/flat`) plus Prettier (`singleQuote: true`, `printWidth: 100`).
-- **Validation & Constants**: Zod (`v4`) environment schema in `src/lib/validation/env.ts` with optional Day 3+/10+/11+ secrets so builds succeed without credentials; reserved app route names centralized in `src/lib/constants.ts`.
+- **Validation & Constants**: Zod (`v4`) environment schema in `apps/web/src/lib/validation/env.ts` with optional Day 3+/10+/11+ secrets so builds succeed without credentials; reserved app route names centralized in `apps/web/src/lib/constants.ts`.
 - **Testing**: Vitest 3 with `jsdom` and `@testing-library/react` / `@testing-library/jest-dom`.
 - **CI**: GitHub Actions `.github/workflows/ci.yml` running lint, format check, typecheck, unit tests, and Next.js production build on `main` pushes and pull requests.
 - **Licence**: MIT (`LICENSE`).
+
+## Day 2: Design System
+
+- **Tokens & Contrast**: Section 5 light and dark palettes are defined as CSS custom properties in `apps/web/src/app/globals.css` and typed in `apps/web/src/lib/design/tokens.ts`, with automated WCAG AA contrast ratio tests in `apps/web/src/lib/design/contrast.test.ts`.
+- **Fonts & Typography**: Loaded `Newsreader` (400), `Instrument Sans` (400, 500, 600), and `Geist Mono` via `next/font/google` in `apps/web/src/app/layout.tsx`, with utility classes `.text-hero`, `.text-h2`, `.text-h3`, `.text-body`, `.text-small`, `.text-caption`, and `.container-editorial`.
+- **Primitives**: Built accessible `Button`, `Input`, `Textarea`, `Card`, `Modal`, `Toast`, and `ThemeToggle` in `apps/web/src/components/ui/` with 44px+ touch targets, 3px accent focus outlines, hover/press motion, `prefers-reduced-motion` support, and disabled/loading/error states.
+- **Dark Mode**: Managed via `ThemeProvider` (`data-theme` attribute + `localStorage` + `prefers-color-scheme` fallback) and previewed at `/dev/ui`.
