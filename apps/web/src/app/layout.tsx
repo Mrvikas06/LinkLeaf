@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist_Mono, Instrument_Sans, Newsreader } from 'next/font/google';
+import { ThemeProvider } from '@/components/theme-provider';
 import './globals.css';
 
 const newsreader = Newsreader({
@@ -39,7 +40,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-[var(--color-bg)] font-sans text-[var(--color-text)] antialiased">
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );
