@@ -8,6 +8,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   variant?: ButtonVariant;
   size?: ButtonSize;
   loading?: boolean;
+  error?: boolean;
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
@@ -34,6 +35,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       size = 'md',
       type = 'button',
       loading = false,
+      error = false,
       disabled,
       children,
       ...props
@@ -48,6 +50,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={type}
         disabled={isDisabled}
         aria-busy={loading || undefined}
+        data-error={error ? 'true' : undefined}
         className={cn(
           'inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] font-semibold',
           'transition-transform duration-200 ease-out hover:-rotate-[1.5deg] active:translate-y-[1px]',
@@ -55,6 +58,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           'disabled:pointer-events-none disabled:opacity-50',
           VARIANT_CLASSES[variant],
           SIZE_CLASSES[size],
+          error && 'border-2 border-[var(--color-error)] text-[var(--color-error)]',
           className,
         )}
         {...props}
