@@ -79,4 +79,47 @@ VALUES
   )
 ON CONFLICT (id) DO NOTHING;
 
+INSERT INTO events (id, page_id, block_id, type, visitor_hash, referrer, country)
+VALUES
+  (
+    'd1111111-1111-4111-8111-111111111111',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    NULL,
+    'page_view',
+    '0123456789abcdef0123456789abcdef',
+    'https://news.ycombinator.com',
+    'GB'
+  ),
+  (
+    'd2222222-2222-4222-8222-222222222222',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    'c1111111-1111-4111-8111-111111111111',
+    'block_click',
+    '0123456789abcdef0123456789abcdef',
+    'https://news.ycombinator.com',
+    'GB'
+  )
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO messages (id, page_id, name, email, body, read)
+VALUES
+  (
+    'e1111111-1111-4111-8111-111111111111',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    'Charles B.',
+    'charles@example.com',
+    'Would love to collaborate on the next engine note.',
+    false
+  )
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO leads (id, block_id, email)
+VALUES
+  (
+    'f1111111-1111-4111-8111-111111111111',
+    'c3333333-3333-4333-8333-333333333333',
+    'reader@example.com'
+  )
+ON CONFLICT (id) DO NOTHING;
+
 COMMIT;
