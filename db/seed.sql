@@ -27,4 +27,28 @@ VALUES
   )
 ON CONFLICT (user_id) DO NOTHING;
 
+INSERT INTO pages (id, profile_id, theme, font, corner, layout, seo, published)
+VALUES
+  (
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    '11111111-1111-4111-8111-111111111111',
+    'paper-sage',
+    'newsreader',
+    'rounded-lg',
+    'card',
+    '{"title":"Ada Lovelace — Notes & Links","description":"Essays on analytical engines."}'::jsonb,
+    true
+  ),
+  (
+    'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+    '22222222-2222-4222-8222-222222222222',
+    'warm-clay',
+    'instrument-sans',
+    'pill',
+    'plain',
+    '{"title":"Marcus Reed Studio"}'::jsonb,
+    false
+  )
+ON CONFLICT (id) DO NOTHING;
+
 COMMIT;
