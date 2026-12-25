@@ -53,3 +53,74 @@ CREATE POLICY profiles_owner_update ON profiles
 
 CREATE POLICY profiles_owner_delete ON profiles
   FOR DELETE USING (user_id = app_user_id());
+
+-- Pages: owners read/write own row; public reads only published pages
+CREATE POLICY pages_owner_select ON pages
+  FOR SELECT USING (profile_id = app_user_id() OR is_server_role());
+
+CREATE POLICY pages_public_select ON pages
+  FOR SELECT USING (published = true);
+
+CREATE POLICY pages_owner_insert ON pages
+  FOR INSERT WITH CHECK (profile_id = app_user_id() OR is_server_role());
+
+CREATE POLICY pages_owner_update ON pages
+  FOR UPDATE USING (profile_id = app_user_id()) WITH CHECK (profile_id = app_user_id());
+
+CREATE POLICY pages_owner_delete ON pages
+  FOR DELETE USING (profile_id = app_user_id());
+
+-- Blocks: owners read/write own blocks; public reads only visible blocks on published pages
+CREATE POLICY blocks_owner_select ON blocks
+  FOR SELECT USING (
+    is_server_role()
+    OR EXISTS (
+      SELECT 1 FROM pages
+      WHERE pages.id = blocks.page_id
+        AND pages.profile_id = app_user_id()
+    )
+  );
+
+CREATE POLICY blocks_public_select ON blocks
+  FOR SELECT USING (
+    visible = true
+    AND EXISTS (
+      SELECT 1 FROM pages
+      WHERE pages.id = blocks.page_id
+        AND pages.published = true
+    )
+  );
+
+CREATE POLICY blocks_owner_insert ON blocks
+  FOR INSERT WITH CHECK (
+    is_server_role()
+    OR EXISTS (
+      SELECT 1 FROM pages
+      WHERE pages.id = blocks.page_id
+        AND pages.profile_id = app_user_id()
+    )
+  );
+
+CREATE POLICY blocks_owner_update ON blocks
+  FOR UPDATE USING (
+    EXISTS (
+      SELECT 1 FROM pages
+      WHERE pages.id = blocks.page_id
+        AND pages.profile_id = app_user_id()
+    )
+  ) WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM pages
+      WHERE pages.id = blocks.page_id
+        AND pages.profile_id = app_user_id()
+    )
+  );
+
+CREATE POLICY blocks_owner_delete ON blocks
+  FOR DELETE USING (
+    EXISTS (
+      SELECT 1 FROM pages
+      WHERE pages.id = blocks.page_id
+        AND pages.profile_id = app_user_id()
+    )
+  );
