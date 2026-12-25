@@ -19,3 +19,9 @@
 - **Fonts & Typography**: Loaded `Newsreader` (400), `Instrument Sans` (400, 500, 600), and `Geist Mono` via `next/font/google` in `apps/web/src/app/layout.tsx`, with utility classes `.text-hero`, `.text-h2`, `.text-h3`, `.text-body`, `.text-small`, `.text-caption`, and `.container-editorial`.
 - **Primitives**: Built accessible `Button`, `Input`, `Textarea`, `Card`, `Modal`, `Toast`, and `ThemeToggle` in `apps/web/src/components/ui/` with 44px+ touch targets, 3px accent focus outlines, hover/press motion, `prefers-reduced-motion` support, and disabled/loading/error states.
 - **Dark Mode**: Managed via `ThemeProvider` (`data-theme` attribute + `localStorage` + `prefers-color-scheme` fallback) and previewed at `/dev/ui`.
+
+## Day 3: Free PostgreSQL Database
+
+- **Vendor-free PostgreSQL**: Replaced Supabase SDK with standard open-source PostgreSQL (`pg` driver + `postgres:16-alpine` in `docker-compose.yml`), keeping 100% of schema, indexes, triggers, and Row Level Security in portable SQL under `db/migrations/`.
+- **RLS without vendor lock-in**: Scoped per-request transactions via `withUserContext` (`set_config('app.current_user_id', ..., true)`) and `withServerContext` (`app.server_role = 'true'`), enforced by `FORCE ROW LEVEL SECURITY` in `db/migrations/008_rls.sql`.
+- **Storage metadata**: Replaced hosted storage buckets with `uploads` metadata in `db/migrations/009_uploads.sql` enforcing 2 MB (`avatars`, `media`) and 5 MB (`downloads`) limits.
