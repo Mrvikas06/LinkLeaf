@@ -14,6 +14,9 @@ AS $$
   SELECT coalesce(current_setting('app.server_role', true) = 'true', false);
 $$;
 
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE users FORCE ROW LEVEL SECURITY;
+
 ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE profiles FORCE ROW LEVEL SECURITY;
 
@@ -31,6 +34,19 @@ ALTER TABLE messages FORCE ROW LEVEL SECURITY;
 
 ALTER TABLE leads ENABLE ROW LEVEL SECURITY;
 ALTER TABLE leads FORCE ROW LEVEL SECURITY;
+
+-- Users: owners read/update/delete own row; server routes handle registration
+CREATE POLICY users_owner_select ON users
+  FOR SELECT USING (id = app_user_id() OR is_server_role());
+
+CREATE POLICY users_server_insert ON users
+  FOR INSERT WITH CHECK (is_server_role());
+
+CREATE POLICY users_owner_update ON users
+  FOR UPDATE USING (id = app_user_id()) WITH CHECK (id = app_user_id());
+
+CREATE POLICY users_owner_delete ON users
+  FOR DELETE USING (id = app_user_id());
 
 -- Profiles: owners read/write own row; public reads profiles that have a published page
 CREATE POLICY profiles_owner_select ON profiles

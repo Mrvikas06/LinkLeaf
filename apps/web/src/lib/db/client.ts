@@ -23,6 +23,8 @@ export function getPool(): Pool {
     globalForDb.__linkleafPool = new Pool({
       connectionString: getDatabaseUrl(),
       max: 10,
+      connectionTimeoutMillis: 5000,
+      idleTimeoutMillis: 30000,
     });
   }
   return globalForDb.__linkleafPool;
@@ -68,6 +70,7 @@ export async function withServerContext<T>(fn: (client: PoolClient) => Promise<T
   const client = await getPool().connect();
   try {
     await client.query('BEGIN');
+    await client.query("SELECT set_config('app.current_user_id', '', true)");
     await client.query("SELECT set_config('app.server_role', 'true', true)");
     const result = await fn(client);
     await client.query('COMMIT');

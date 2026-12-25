@@ -41,7 +41,16 @@ describe('PostgreSQL migrations and RLS policies', () => {
     const migrations = await loadMigrationFiles(MIGRATIONS_DIR);
     const combinedSql = migrations.map((m) => m.sql).join('\n');
 
-    for (const table of ['profiles', 'pages', 'blocks', 'events', 'messages', 'leads', 'uploads']) {
+    for (const table of [
+      'users',
+      'profiles',
+      'pages',
+      'blocks',
+      'events',
+      'messages',
+      'leads',
+      'uploads',
+    ]) {
       expect(combinedSql).toContain(`ALTER TABLE ${table} ENABLE ROW LEVEL SECURITY`);
       expect(combinedSql).toContain(`ALTER TABLE ${table} FORCE ROW LEVEL SECURITY`);
     }
