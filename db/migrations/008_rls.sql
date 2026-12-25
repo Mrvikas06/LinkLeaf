@@ -31,3 +31,25 @@ ALTER TABLE messages FORCE ROW LEVEL SECURITY;
 
 ALTER TABLE leads ENABLE ROW LEVEL SECURITY;
 ALTER TABLE leads FORCE ROW LEVEL SECURITY;
+
+-- Profiles: owners read/write own row; public reads profiles that have a published page
+CREATE POLICY profiles_owner_select ON profiles
+  FOR SELECT USING (user_id = app_user_id() OR is_server_role());
+
+CREATE POLICY profiles_public_published_select ON profiles
+  FOR SELECT USING (
+    EXISTS (
+      SELECT 1 FROM pages
+      WHERE pages.profile_id = profiles.user_id
+        AND pages.published = true
+    )
+  );
+
+CREATE POLICY profiles_owner_insert ON profiles
+  FOR INSERT WITH CHECK (user_id = app_user_id() OR is_server_role());
+
+CREATE POLICY profiles_owner_update ON profiles
+  FOR UPDATE USING (user_id = app_user_id()) WITH CHECK (user_id = app_user_id());
+
+CREATE POLICY profiles_owner_delete ON profiles
+  FOR DELETE USING (user_id = app_user_id());
