@@ -51,4 +51,32 @@ VALUES
   )
 ON CONFLICT (id) DO NOTHING;
 
+INSERT INTO blocks (id, page_id, type, position, visible, data)
+VALUES
+  (
+    'c1111111-1111-4111-8111-111111111111',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    'link',
+    0,
+    true,
+    '{"title":"Read the Analytical Engine Notes","url":"https://example.com/notes"}'::jsonb
+  ),
+  (
+    'c2222222-2222-4222-8222-222222222222',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    'link',
+    1,
+    false,
+    '{"title":"Unpublished Draft Link","url":"https://example.com/draft"}'::jsonb
+  ),
+  (
+    'c3333333-3333-4333-8333-333333333333',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    'download',
+    2,
+    true,
+    '{"title":"Annotated Diagrams PDF","file_key":"ada/diagrams.pdf"}'::jsonb
+  )
+ON CONFLICT (id) DO NOTHING;
+
 COMMIT;
