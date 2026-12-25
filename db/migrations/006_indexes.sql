@@ -8,3 +8,6 @@ CREATE INDEX IF NOT EXISTS idx_blocks_page_visible_position ON blocks (page_id, 
 CREATE INDEX IF NOT EXISTS idx_events_page_created_at ON events (page_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_events_block_created_at ON events (block_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_events_page_visitor_hash ON events (page_id, visitor_hash);
+
+CREATE INDEX IF NOT EXISTS idx_messages_page_read_created ON messages (page_id, read, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_leads_block_created_at ON leads (block_id, created_at DESC);
