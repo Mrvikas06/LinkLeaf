@@ -124,3 +124,70 @@ CREATE POLICY blocks_owner_delete ON blocks
         AND pages.profile_id = app_user_id()
     )
   );
+
+-- Events: owners read own page events; server routes only insert
+CREATE POLICY events_owner_select ON events
+  FOR SELECT USING (
+    is_server_role()
+    OR EXISTS (
+      SELECT 1 FROM pages
+      WHERE pages.id = events.page_id
+        AND pages.profile_id = app_user_id()
+    )
+  );
+
+CREATE POLICY events_server_insert ON events
+  FOR INSERT WITH CHECK (is_server_role());
+
+-- Messages: owners read, mark read, and delete own messages; server routes only insert
+CREATE POLICY messages_owner_select ON messages
+  FOR SELECT USING (
+    is_server_role()
+    OR EXISTS (
+      SELECT 1 FROM pages
+      WHERE pages.id = messages.page_id
+        AND pages.profile_id = app_user_id()
+    )
+  );
+
+CREATE POLICY messages_owner_update ON messages
+  FOR UPDATE USING (
+    EXISTS (
+      SELECT 1 FROM pages
+      WHERE pages.id = messages.page_id
+        AND pages.profile_id = app_user_id()
+    )
+  ) WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM pages
+      WHERE pages.id = messages.page_id
+        AND pages.profile_id = app_user_id()
+    )
+  );
+
+CREATE POLICY messages_owner_delete ON messages
+  FOR DELETE USING (
+    EXISTS (
+      SELECT 1 FROM pages
+      WHERE pages.id = messages.page_id
+        AND pages.profile_id = app_user_id()
+    )
+  );
+
+CREATE POLICY messages_server_insert ON messages
+  FOR INSERT WITH CHECK (is_server_role());
+
+-- Leads: owners read own block leads; server routes only insert
+CREATE POLICY leads_owner_select ON leads
+  FOR SELECT USING (
+    is_server_role()
+    OR EXISTS (
+      SELECT 1 FROM blocks
+      JOIN pages ON pages.id = blocks.page_id
+      WHERE blocks.id = leads.block_id
+        AND pages.profile_id = app_user_id()
+    )
+  );
+
+CREATE POLICY leads_server_insert ON leads
+  FOR INSERT WITH CHECK (is_server_role());
