@@ -6,7 +6,7 @@ import {
   isProtectedAppPath,
 } from '@/lib/auth/route-guard';
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const hasSession = hasPlausibleSessionCookie(request.cookies.get(SESSION_COOKIE_NAME)?.value);
 
