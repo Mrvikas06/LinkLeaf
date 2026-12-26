@@ -16,6 +16,7 @@ export function AuthForm({ mode, initialError, nextPath }: AuthFormProps) {
   const router = useRouter();
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
+  const [showPassword, setShowPassword] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(
     initialError ? getAuthErrorMessage(initialError) : null,
@@ -94,18 +95,30 @@ export function AuthForm({ mode, initialError, nextPath }: AuthFormProps) {
           disabled={loading}
           required
         />
-        <Input
-          label="Password"
-          type="password"
-          name="password"
-          autoComplete={isSignup ? 'new-password' : 'current-password'}
-          placeholder={isSignup ? 'At least 8 characters' : 'Your password'}
-          hint={isSignup ? 'Minimum 8 characters' : undefined}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          disabled={loading}
-          required
-        />
+        <div className="space-y-1.5">
+          <Input
+            label="Password"
+            type={showPassword ? 'text' : 'password'}
+            name="password"
+            autoComplete={isSignup ? 'new-password' : 'current-password'}
+            placeholder={isSignup ? 'At least 8 characters' : 'Your password'}
+            hint={isSignup ? 'Minimum 8 characters' : undefined}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            disabled={loading}
+            required
+          />
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-pressed={showPassword}
+              className="text-caption min-h-[44px] px-2 font-medium text-[var(--color-accent)] underline underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+            >
+              {showPassword ? 'Hide password' : 'Show password'}
+            </button>
+          </div>
+        </div>
         <Button type="submit" loading={loading} className="w-full">
           {isSignup ? 'Create account' : 'Sign in'}
         </Button>
