@@ -25,3 +25,9 @@
 - **Vendor-free PostgreSQL**: Replaced Supabase SDK with standard open-source PostgreSQL (`pg` driver + `postgres:16-alpine` in `docker-compose.yml`), keeping 100% of schema, indexes, triggers, and Row Level Security in portable SQL under `db/migrations/`.
 - **RLS without vendor lock-in**: Scoped per-request transactions via `withUserContext` (`set_config('app.current_user_id', ..., true)`) and `withServerContext` (`app.server_role = 'true'`), enforced by `FORCE ROW LEVEL SECURITY` in `db/migrations/008_rls.sql`.
 - **Storage metadata**: Replaced hosted storage buckets with `uploads` metadata in `db/migrations/009_uploads.sql` enforcing 2 MB (`avatars`, `media`) and 5 MB (`downloads`) limits.
+
+## Day 4: Auth & Onboarding
+
+- **Self-hosted Auth**: Implemented `scrypt` password hashing (`node:crypto`) and HMAC-SHA256 signed `HttpOnly` session cookies (`linkleaf_session`), plus optional Google OAuth 2.0 with CSRF `state` verification.
+- **Route Protection**: Edge middleware (`apps/web/src/middleware.ts`) guards `/onboarding`, `/editor`, `/analytics`, `/inbox`, and `/settings`, backed by full cryptographic session verification in `apps/web/src/app/(app)/layout.tsx`.
+- **Username Claim & Onboarding**: Enforced reserved route names in `apps/web/src/lib/constants.ts`, race-safe uniqueness via Postgres `23505` handling in `apps/web/src/features/auth/claim.ts`, and an atomic 4-step onboarding transaction in `/api/onboarding`.
