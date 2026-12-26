@@ -1,8 +1,15 @@
-export default function LoginPage() {
+import { AuthForm } from '@/features/auth/components/auth-form';
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; next?: string }>;
+}) {
+  const { error, next } = await searchParams;
+
   return (
-    <main className="mx-auto max-w-md px-4 py-16">
-      <h1 className="text-3xl font-normal">Sign in</h1>
-      <p className="mt-4 text-base leading-relaxed">Sign in to manage your Linkleaf page.</p>
+    <main className="container-editorial flex min-h-screen items-center justify-center py-16">
+      <AuthForm mode="login" initialError={error} nextPath={next} />
     </main>
   );
 }

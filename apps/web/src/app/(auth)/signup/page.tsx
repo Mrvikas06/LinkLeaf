@@ -1,10 +1,15 @@
-export default function SignupPage() {
+import { AuthForm } from '@/features/auth/components/auth-form';
+
+export default async function SignupPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; next?: string }>;
+}) {
+  const { error, next } = await searchParams;
+
   return (
-    <main className="mx-auto max-w-md px-4 py-16">
-      <h1 className="text-3xl font-normal">Create your Linkleaf</h1>
-      <p className="mt-4 text-base leading-relaxed">
-        Claim your username and publish your page in minutes.
-      </p>
+    <main className="container-editorial flex min-h-screen items-center justify-center py-16">
+      <AuthForm mode="signup" initialError={error} nextPath={next} />
     </main>
   );
 }
