@@ -1,7 +1,8 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { cookies } from 'next/headers';
+import { SESSION_COOKIE_NAME } from './route-guard';
 
-export const SESSION_COOKIE_NAME = 'linkleaf_session';
+export { SESSION_COOKIE_NAME };
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 export interface SessionPayload {

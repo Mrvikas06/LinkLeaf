@@ -1,6 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { hasPlausibleSessionCookie, isAuthPath, isProtectedAppPath } from '@/lib/auth/route-guard';
-import { SESSION_COOKIE_NAME } from '@/lib/auth/session';
+import {
+  SESSION_COOKIE_NAME,
+  hasPlausibleSessionCookie,
+  isAuthPath,
+  isProtectedAppPath,
+} from '@/lib/auth/route-guard';
 
 export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

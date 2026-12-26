@@ -1,3 +1,5 @@
+export const SESSION_COOKIE_NAME = 'linkleaf_session';
+
 const PROTECTED_PREFIXES = ['/onboarding', '/editor', '/analytics', '/inbox', '/settings'];
 const AUTH_ROUTES = ['/login', '/signup'];
 
