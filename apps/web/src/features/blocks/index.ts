@@ -1,3 +1,5 @@
+export { BlockRenderer, type BlockRendererProps } from './components/block-renderer';
+export { PageRenderer, type PageRendererProps } from './components/page-renderer';
 export {
   LinkBlockForm,
   LinkBlockView,

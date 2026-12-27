@@ -1,0 +1,65 @@
+import type { EditorBlock, EditorPageSettings, EditorProfile } from '@/features/editor/types';
+import { BlockRenderer } from './block-renderer';
+
+export interface PageRendererProps {
+  profile: EditorProfile;
+  page: EditorPageSettings;
+  blocks: EditorBlock[];
+  onBlockClick?: (blockId: string) => void;
+}
+
+/**
+ * Single shared renderer used by both the editor live preview and public /[username] pages.
+ */
+export function PageRenderer({ profile, page, blocks, onBlockClick }: PageRendererProps) {
+  const visibleBlocks = blocks
+    .filter((block) => block.visible)
+    .sort((a, b) => a.position - b.position);
+
+  const initials = (profile.name.trim()[0] ?? profile.username[0] ?? 'L').toUpperCase();
+
+  return (
+    <div
+      data-theme-name={page.theme}
+      data-layout={page.layout}
+      className="mx-auto flex w-full max-w-md flex-col items-center px-5 py-8 text-center text-[var(--color-text)]"
+    >
+      {profile.avatar_url ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={profile.avatar_url}
+          alt={`${profile.name || profile.username} avatar`}
+          className="h-20 w-20 rounded-full border border-[var(--color-border)] object-cover"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="flex h-20 w-20 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-raised)] font-serif text-3xl"
+        >
+          {initials}
+        </div>
+      )}
+
+      <h2 className="mt-4 font-serif text-[28px] leading-tight font-normal">
+        {profile.name || `@${profile.username}`}
+      </h2>
+      <p className="text-caption mt-1 font-mono text-[var(--color-text-muted)]">
+        @{profile.username}
+      </p>
+
+      {profile.bio && (
+        <p className="text-body mt-3 max-w-sm text-[var(--color-text-muted)]">{profile.bio}</p>
+      )}
+
+      <div className="mt-6 w-full space-y-3">
+        {visibleBlocks.length === 0 ? (
+          <p className="text-small text-[var(--color-text-muted)]">No links published yet.</p>
+        ) : (
+          visibleBlocks.map((block) => (
+            <BlockRenderer key={block.id} block={block} onBlockClick={onBlockClick} />
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
