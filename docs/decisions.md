@@ -31,3 +31,10 @@
 - **Self-hosted Auth**: Implemented `scrypt` password hashing (`node:crypto`) and HMAC-SHA256 signed `HttpOnly` session cookies (`linkleaf_session`), plus optional Google OAuth 2.0 with CSRF `state` verification.
 - **Route Protection**: Edge middleware (`apps/web/src/middleware.ts`) guards `/onboarding`, `/editor`, `/analytics`, `/inbox`, and `/settings`, backed by full cryptographic session verification in `apps/web/src/app/(app)/layout.tsx`.
 - **Username Claim & Onboarding**: Enforced reserved route names in `apps/web/src/lib/constants.ts`, race-safe uniqueness via Postgres `23505` handling in `apps/web/src/features/auth/claim.ts`, and an atomic 4-step onboarding transaction in `/api/onboarding`.
+
+## Day 5: Editor Basics
+
+- **Shared Renderer**: `PageRenderer` (`apps/web/src/features/blocks/components/page-renderer.tsx`) serves both the `PhonePreview` in the editor and the public `/[username]` page.
+- **Modular Blocks**: Each block type lives in its own folder (`apps/web/src/features/blocks/link/{schema,form,view}.tsx`).
+- **Local Uploads**: Avatars are validated by leading magic bytes (PNG/JPEG/WebP/GIF, max 2 MB) in `apps/web/src/lib/uploads/sniff.ts`, stored under `.data/uploads/avatars/`, recorded in `uploads`, and served with `X-Content-Type-Options: nosniff`.
+- **Draft Autosave**: `useAutosave` debounces edits (`800ms`) to `PUT /api/editor/draft`, updating draft `profiles` and `blocks` without altering `published_snapshot`.
