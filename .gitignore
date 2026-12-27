@@ -26,6 +26,7 @@ apps/*/.next/
 .DS_Store
 *.pem
 Thumbs.db
+.data/
 
 # Debug
 npm-debug.log*
