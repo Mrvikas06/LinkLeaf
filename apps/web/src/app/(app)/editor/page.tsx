@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { requireUser } from '@/features/auth';
-import { EditorShell, loadEditorDraft } from '@/features/editor';
+import { EditorWorkspace, loadEditorDraft } from '@/features/editor';
 
 export default async function EditorPage() {
   const user = await requireUser();
@@ -10,5 +10,5 @@ export default async function EditorPage() {
     redirect('/onboarding');
   }
 
-  return <EditorShell initialDraft={draft} />;
+  return <EditorWorkspace initialDraft={draft} />;
 }
