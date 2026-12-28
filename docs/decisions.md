@@ -38,3 +38,9 @@
 - **Modular Blocks**: Each block type lives in its own folder (`apps/web/src/features/blocks/link/{schema,form,view}.tsx`).
 - **Local Uploads**: Avatars are validated by leading magic bytes (PNG/JPEG/WebP/GIF, max 2 MB) in `apps/web/src/lib/uploads/sniff.ts`, stored under `.data/uploads/avatars/`, recorded in `uploads`, and served with `X-Content-Type-Options: nosniff`.
 - **Draft Autosave**: `useAutosave` debounces edits (`800ms`) to `PUT /api/editor/draft`, updating draft `profiles` and `blocks` without altering `published_snapshot`.
+
+## Day 6: Editing Tools
+
+- **Sorting & Accessibility**: Used `@dnd-kit/core` + `@dnd-kit/sortable` with `PointerSensor`, `KeyboardSensor`, live drag announcements, and explicit 44px `Move up` / `Move down` controls in `SortableBlockCard`.
+- **Hide, Delete & Undo**: Hidden blocks remain in draft `blocks` (`visible = false`) and are filtered out by `PageRenderer`; deleted blocks are held in `useUndoDelete` for 8 seconds so creators can restore them at their original index.
+- **Immutable Publish Snapshots**: `POST /api/editor/publish` writes `published_snapshot` (`buildPublishedSnapshot`) and calls `revalidatePath('/[username]')`, ensuring live public pages stay unchanged during draft edits until published again.
