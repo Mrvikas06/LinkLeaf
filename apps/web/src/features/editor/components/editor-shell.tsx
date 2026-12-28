@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
 import { Card } from '@/components/ui';
 import type { EditorDraft, SaveStatus } from '@/features/editor/types';
 
@@ -8,6 +9,7 @@ export interface EditorShellProps {
   initialDraft: EditorDraft;
   saveStatus?: SaveStatus;
   saveError?: string | null;
+  publishSlot?: React.ReactNode;
   editorContent?: React.ReactNode;
   previewContent?: React.ReactNode;
 }
@@ -26,6 +28,7 @@ export function EditorShell({
   initialDraft,
   saveStatus = 'idle',
   saveError,
+  publishSlot,
   editorContent,
   previewContent,
 }: EditorShellProps) {
@@ -41,7 +44,7 @@ export function EditorShell({
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <span
             role="status"
             className={`text-caption font-medium ${
@@ -52,6 +55,15 @@ export function EditorShell({
           >
             {saveError ?? SAVE_STATUS_LABELS[saveStatus]}
           </span>
+          {initialDraft.page.published && (
+            <Link
+              href={`/${initialDraft.profile.username}`}
+              className="text-small font-semibold text-[var(--color-accent)] underline underline-offset-4"
+            >
+              View live
+            </Link>
+          )}
+          {publishSlot}
         </div>
       </div>
 
