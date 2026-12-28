@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getSessionFromCookies } from '@/lib/auth/session';
 import { withUserContext } from '@/lib/db';
 import { draftSaveSchema } from '@/features/editor/draft-schema';
+import { normalizeSocials } from '@/features/editor/socials-schema';
 
 export async function PUT(request: Request) {
   const session = await getSessionFromCookies();
@@ -25,14 +26,21 @@ export async function PUT(request: Request) {
   }
 
   const { profile, blocks } = parsed.data;
+  const cleanedSocials = normalizeSocials(profile.socials ?? {});
 
   try {
     await withUserContext(session.userId, async (client) => {
       await client.query(
         `UPDATE profiles
-         SET name = $2, bio = $3, avatar_url = $4
+         SET name = $2, bio = $3, avatar_url = $4, socials = $5::jsonb
          WHERE user_id = $1`,
-        [session.userId, profile.name, profile.bio, profile.avatar_url ?? null],
+        [
+          session.userId,
+          profile.name,
+          profile.bio,
+          profile.avatar_url ?? null,
+          JSON.stringify(cleanedSocials),
+        ],
       );
 
       const pageRes = await client.query<{ id: string }>(

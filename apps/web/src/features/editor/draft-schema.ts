@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { linkBlockSchema } from '@/features/blocks/link/schema';
 import { profileUpdateSchema } from './schemas';
+import { socialsSchema } from './socials-schema';
 
 export const draftBlockSchema = z.object({
   id: z.string().uuid('Invalid block ID'),
@@ -11,7 +12,9 @@ export const draftBlockSchema = z.object({
 });
 
 export const draftSaveSchema = z.object({
-  profile: profileUpdateSchema,
+  profile: profileUpdateSchema.extend({
+    socials: socialsSchema.optional(),
+  }),
   blocks: z.array(draftBlockSchema).max(100, 'Maximum 100 blocks per page'),
 });
 
