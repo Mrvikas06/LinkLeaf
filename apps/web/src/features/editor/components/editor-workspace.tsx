@@ -1,19 +1,30 @@
 'use client';
 
 import * as React from 'react';
+import { Button, Toast } from '@/components/ui';
 import { useAutosave } from '@/features/editor/hooks/use-autosave';
+import { useUndoDelete } from '@/features/editor/hooks/use-undo-delete';
 import type { EditorDraft } from '@/features/editor/types';
 import { AvatarUpload } from './avatar-upload';
 import { BlockList } from './block-list';
 import { EditorShell } from './editor-shell';
 import { PhonePreview } from './phone-preview';
 import { ProfileForm } from './profile-form';
+import { SocialsForm } from './socials-form';
+import { UndoDeleteBanner } from './undo-delete-banner';
 
 /**
- * Interactive editor workspace connecting ProfileForm, AvatarUpload, BlockList, PhonePreview, and autosave.
+ * Interactive editor workspace connecting profile, socials, blocks, undo, publish, and preview.
  */
 export function EditorWorkspace({ initialDraft }: { initialDraft: EditorDraft }) {
   const [draft, setDraft] = React.useState<EditorDraft>(initialDraft);
+  const [publishing, setPublishing] = React.useState(false);
+  const [publishNotice, setPublishNotice] = React.useState<{
+    variant: 'success' | 'error';
+    message: string;
+  } | null>(null);
+
+  const { deleted, recordDelete, restore, clear } = useUndoDelete();
 
   const saveDraft = React.useCallback(async (nextDraft: EditorDraft) => {
     const res = await fetch('/api/editor/draft', {
@@ -24,6 +35,7 @@ export function EditorWorkspace({ initialDraft }: { initialDraft: EditorDraft })
           name: nextDraft.profile.name,
           bio: nextDraft.profile.bio,
           avatar_url: nextDraft.profile.avatar_url,
+          socials: nextDraft.profile.socials,
         },
         blocks: nextDraft.blocks,
       }),
@@ -33,13 +45,64 @@ export function EditorWorkspace({ initialDraft }: { initialDraft: EditorDraft })
 
   const { status, error } = useAutosave(draft, saveDraft);
 
+  async function handlePublish() {
+    setPublishNotice(null);
+    setPublishing(true);
+    try {
+      const saved = await saveDraft(draft);
+      if (!saved) {
+        setPublishNotice({
+          variant: 'error',
+          message: 'Fix validation errors before publishing.',
+        });
+        return;
+      }
+
+      const res = await fetch('/api/editor/publish', { method: 'POST' });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        setPublishNotice({
+          variant: 'error',
+          message: data.error ?? 'Could not publish page.',
+        });
+        return;
+      }
+
+      setDraft((prev) => ({
+        ...prev,
+        page: { ...prev.page, published: true },
+      }));
+      setPublishNotice({ variant: 'success', message: 'Page published!' });
+    } catch {
+      setPublishNotice({
+        variant: 'error',
+        message: 'Network error while publishing.',
+      });
+    } finally {
+      setPublishing(false);
+    }
+  }
+
   return (
     <EditorShell
       initialDraft={draft}
       saveStatus={status}
       saveError={error}
+      publishSlot={
+        <Button type="button" size="sm" loading={publishing} onClick={handlePublish}>
+          Publish
+        </Button>
+      }
       editorContent={
         <>
+          {publishNotice && (
+            <Toast
+              variant={publishNotice.variant}
+              message={publishNotice.message}
+              onDismiss={() => setPublishNotice(null)}
+            />
+          )}
+
           <ProfileForm
             profile={draft.profile}
             onChange={(profile) => setDraft((prev) => ({ ...prev, profile }))}
@@ -56,9 +119,29 @@ export function EditorWorkspace({ initialDraft }: { initialDraft: EditorDraft })
               />
             }
           />
+
+          <SocialsForm
+            socials={draft.profile.socials}
+            onChange={(socials) =>
+              setDraft((prev) => ({
+                ...prev,
+                profile: { ...prev.profile, socials },
+              }))
+            }
+          />
+
+          {deleted && (
+            <UndoDeleteBanner
+              title={String(deleted.block.data.title ?? '')}
+              onUndo={() => setDraft((prev) => ({ ...prev, blocks: restore(prev.blocks) }))}
+              onDismiss={clear}
+            />
+          )}
+
           <BlockList
             blocks={draft.blocks}
             onChange={(blocks) => setDraft((prev) => ({ ...prev, blocks }))}
+            onDeleteBlock={(block, index) => recordDelete(block, index)}
           />
         </>
       }
