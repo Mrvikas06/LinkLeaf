@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
-import { requireUser } from '@/features/auth';
-import { EditorWorkspace, loadEditorDraft } from '@/features/editor';
+import { requireUser } from '@/features/auth/server';
+import { EditorWorkspace } from '@/features/editor/components/editor-workspace';
+import { loadEditorDraft } from '@/features/editor/server';
 
 export default async function EditorPage() {
   const user = await requireUser();
