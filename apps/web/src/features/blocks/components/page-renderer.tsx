@@ -1,5 +1,6 @@
 import type { EditorBlock, EditorPageSettings, EditorProfile } from '@/features/editor/types';
 import { BlockRenderer } from './block-renderer';
+import { SocialIconsRow } from './social-icons-row';
 
 export interface PageRendererProps {
   profile: EditorProfile;
@@ -50,6 +51,8 @@ export function PageRenderer({ profile, page, blocks, onBlockClick }: PageRender
       {profile.bio && (
         <p className="text-body mt-3 max-w-sm text-[var(--color-text-muted)]">{profile.bio}</p>
       )}
+
+      <SocialIconsRow socials={profile.socials} />
 
       <div className="mt-6 w-full space-y-3">
         {visibleBlocks.length === 0 ? (
