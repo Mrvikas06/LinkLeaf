@@ -46,7 +46,7 @@ export async function readUploadedFile(keySegments: string[]): Promise<Buffer | 
   const path = resolveUploadPath(keySegments);
   if (!path) return null;
   try {
-    return await readFile(path);
+    return await readFile(/*turbopackIgnore: true*/ path);
   } catch {
     return null;
   }
