@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { linkBlockSchema } from '@/features/blocks/link/schema';
 import { profileUpdateSchema } from './schemas';
+import { seoSchema } from './seo-schema';
 import { socialsSchema } from './socials-schema';
 
 export const draftBlockSchema = z.object({
@@ -15,6 +16,12 @@ export const draftSaveSchema = z.object({
   profile: profileUpdateSchema.extend({
     socials: socialsSchema.optional(),
   }),
+  page: z
+    .object({
+      seo: seoSchema.optional(),
+      favicon_url: z.string().nullable().optional(),
+    })
+    .optional(),
   blocks: z.array(draftBlockSchema).max(100, 'Maximum 100 blocks per page'),
 });
 
