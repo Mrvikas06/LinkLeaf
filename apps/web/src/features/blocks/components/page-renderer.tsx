@@ -23,7 +23,7 @@ export function PageRenderer({ profile, page, blocks, onBlockClick }: PageRender
     <div
       data-theme-name={page.theme}
       data-layout={page.layout}
-      className="mx-auto flex w-full max-w-md flex-col items-center px-5 py-8 text-center text-[var(--color-text)]"
+      className="mx-auto flex w-full max-w-md min-w-0 flex-col items-center px-4 py-6 text-center text-[var(--color-text)] sm:px-5 sm:py-8"
     >
       {profile.avatar_url ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -41,15 +41,17 @@ export function PageRenderer({ profile, page, blocks, onBlockClick }: PageRender
         </div>
       )}
 
-      <h2 className="mt-4 font-serif text-[28px] leading-tight font-normal">
+      <h2 className="mt-4 max-w-full break-words font-serif text-[28px] leading-tight font-normal">
         {profile.name || `@${profile.username}`}
       </h2>
-      <p className="text-caption mt-1 font-mono text-[var(--color-text-muted)]">
+      <p className="text-caption mt-1 max-w-full break-all font-mono text-[var(--color-text-muted)]">
         @{profile.username}
       </p>
 
       {profile.bio && (
-        <p className="text-body mt-3 max-w-sm text-[var(--color-text-muted)]">{profile.bio}</p>
+        <p className="text-body mt-3 max-w-sm break-words text-[var(--color-text-muted)]">
+          {profile.bio}
+        </p>
       )}
 
       <SocialIconsRow socials={profile.socials} />
