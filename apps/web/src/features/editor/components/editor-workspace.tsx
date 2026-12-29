@@ -10,6 +10,7 @@ import { BlockList } from './block-list';
 import { EditorShell } from './editor-shell';
 import { PhonePreview } from './phone-preview';
 import { ProfileForm } from './profile-form';
+import { SeoForm } from './seo-form';
 import { SocialsForm } from './socials-form';
 import { UndoDeleteBanner } from './undo-delete-banner';
 
@@ -36,6 +37,10 @@ export function EditorWorkspace({ initialDraft }: { initialDraft: EditorDraft })
           bio: nextDraft.profile.bio,
           avatar_url: nextDraft.profile.avatar_url,
           socials: nextDraft.profile.socials,
+        },
+        page: {
+          seo: nextDraft.page.seo ?? {},
+          favicon_url: nextDraft.page.favicon_url ?? null,
         },
         blocks: nextDraft.blocks,
       }),
@@ -142,6 +147,23 @@ export function EditorWorkspace({ initialDraft }: { initialDraft: EditorDraft })
             blocks={draft.blocks}
             onChange={(blocks) => setDraft((prev) => ({ ...prev, blocks }))}
             onDeleteBlock={(block, index) => recordDelete(block, index)}
+          />
+
+          <SeoForm
+            seo={draft.page.seo ?? {}}
+            faviconUrl={draft.page.favicon_url ?? null}
+            onChangeSeo={(seo) =>
+              setDraft((prev) => ({
+                ...prev,
+                page: { ...prev.page, seo },
+              }))
+            }
+            onChangeFavicon={(favicon_url) =>
+              setDraft((prev) => ({
+                ...prev,
+                page: { ...prev.page, favicon_url },
+              }))
+            }
           />
         </>
       }
