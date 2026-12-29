@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getSessionFromCookies } from '@/lib/auth/session';
 import { withUserContext } from '@/lib/db';
 import { draftSaveSchema } from '@/features/editor/draft-schema';
+import { normalizeSeoSettings } from '@/features/editor/seo-schema';
 import { normalizeSocials } from '@/features/editor/socials-schema';
 
 export async function PUT(request: Request) {
@@ -25,8 +26,9 @@ export async function PUT(request: Request) {
     );
   }
 
-  const { profile, blocks } = parsed.data;
+  const { profile, page, blocks } = parsed.data;
   const cleanedSocials = normalizeSocials(profile.socials ?? {});
+  const cleanedSeo = page?.seo ? normalizeSeoSettings(page.seo) : undefined;
 
   try {
     await withUserContext(session.userId, async (client) => {
@@ -50,6 +52,21 @@ export async function PUT(request: Request) {
       const pageId = pageRes.rows[0]?.id;
       if (!pageId) {
         throw new Error('Page not found');
+      }
+
+      if (cleanedSeo !== undefined || page?.favicon_url !== undefined) {
+        await client.query(
+          `UPDATE pages
+           SET seo = COALESCE($2::jsonb, seo),
+               favicon_url = CASE WHEN $3::boolean THEN $4 ELSE favicon_url END
+           WHERE id = $1`,
+          [
+            pageId,
+            cleanedSeo !== undefined ? JSON.stringify(cleanedSeo) : null,
+            page?.favicon_url !== undefined,
+            page?.favicon_url ?? null,
+          ],
+        );
       }
 
       await client.query('DELETE FROM blocks WHERE page_id = $1', [pageId]);
