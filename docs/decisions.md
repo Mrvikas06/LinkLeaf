@@ -44,3 +44,10 @@
 - **Sorting & Accessibility**: Used `@dnd-kit/core` + `@dnd-kit/sortable` with `PointerSensor`, `KeyboardSensor`, live drag announcements, and explicit 44px `Move up` / `Move down` controls in `SortableBlockCard`.
 - **Hide, Delete & Undo**: Hidden blocks remain in draft `blocks` (`visible = false`) and are filtered out by `PageRenderer`; deleted blocks are held in `useUndoDelete` for 8 seconds so creators can restore them at their original index.
 - **Immutable Publish Snapshots**: `POST /api/editor/publish` writes `published_snapshot` (`buildPublishedSnapshot`) and calls `revalidatePath('/[username]')`, ensuring live public pages stay unchanged during draft edits until published again.
+
+## Day 7: Public Page
+
+- **Public Loader & Snapshot Isolation**: `getPublicPageByUsername` queries `profiles` + `pages` case-insensitively (`lower(username)`) via `withServerContext`, returning `null` unless `published = true` and reading `published_snapshot` when available.
+- **Tag-Based Caching**: `getCachedPublicPage` wraps the loader with `unstable_cache` tagged `public-page:<username>`; `POST /api/editor/publish` calls `revalidateTag(..., 'max')` and `revalidatePath('/[username]')`.
+- **SEO & Custom Favicons**: `SeoForm` + `PUT /api/editor/draft` persist custom `seo` (`title`, `description`, `noIndex`) and `favicon_url`. `POST /api/uploads/favicon` stores validated `<= 2 MB` images in the existing `media` bucket so `009_uploads.sql` RLS and size constraints apply automatically.
+- **Dynamic OpenGraph Images**: `apps/web/src/app/[username]/opengraph-image.tsx` renders a `1200x630` PNG card with `next/og` `ImageResponse` in Linkleaf's warm paper palette (`#F7F1E3`, `#FDF9EE`, `#242320`, `#2F6B4F`).
