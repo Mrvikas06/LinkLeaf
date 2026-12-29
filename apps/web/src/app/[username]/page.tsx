@@ -1,14 +1,18 @@
+import { notFound } from 'next/navigation';
+import { PublicProfileView } from '@/features/public/components/public-profile-view';
+import { getPublicPageByUsername } from '@/features/public/loader';
+
 export default async function PublicProfilePage({
   params,
 }: {
   params: Promise<{ username: string }>;
 }) {
   const { username } = await params;
+  const data = await getPublicPageByUsername(username);
 
-  return (
-    <main className="mx-auto max-w-xl px-4 py-16 text-center">
-      <h1 className="text-3xl font-normal">@{username}</h1>
-      <p className="mt-4 text-base leading-relaxed">Public Linkleaf profile.</p>
-    </main>
-  );
+  if (!data) {
+    notFound();
+  }
+
+  return <PublicProfileView data={data} />;
 }
