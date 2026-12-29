@@ -87,9 +87,7 @@ export default async function OpenGraphImage({
             fontWeight: 600,
           }}
         >
-          <span>
-            {card.linkCount === 1 ? '1 curated link' : `${card.linkCount} curated links`}
-          </span>
+          <span>{card.linkCount === 1 ? '1 curated link' : `${card.linkCount} curated links`}</span>
           <span>linkleaf</span>
         </div>
       </div>
