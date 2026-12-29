@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
+import { getCachedPublicPage } from '@/features/public/cache';
 import { PublicProfileView } from '@/features/public/components/public-profile-view';
-import { getPublicPageByUsername } from '@/features/public/loader';
 
 export default async function PublicProfilePage({
   params,
@@ -8,7 +8,7 @@ export default async function PublicProfilePage({
   params: Promise<{ username: string }>;
 }) {
   const { username } = await params;
-  const data = await getPublicPageByUsername(username);
+  const data = await getCachedPublicPage(username);
 
   if (!data) {
     notFound();
