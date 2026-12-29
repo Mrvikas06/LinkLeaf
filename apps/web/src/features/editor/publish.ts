@@ -35,6 +35,8 @@ export function buildPublishedSnapshot(
       font: params.page.font,
       corner: params.page.corner,
       layout: params.page.layout,
+      ...(params.page.seo ? { seo: { ...params.page.seo } } : {}),
+      ...(params.page.favicon_url !== undefined ? { favicon_url: params.page.favicon_url } : {}),
     },
     blocks: params.blocks
       .filter((b) => b.visible)
