@@ -1,5 +1,6 @@
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
+import { getPublicPageTag } from '@/features/public/cache';
 import { getSessionFromCookies } from '@/lib/auth/session';
 import { withUserContext } from '@/lib/db';
 import { buildPublishedSnapshot } from '@/features/editor/publish';
@@ -28,6 +29,7 @@ export async function POST() {
       );
     });
 
+    revalidateTag(getPublicPageTag(draft.profile.username), 'max');
     revalidatePath(`/${draft.profile.username}`);
 
     return NextResponse.json({
