@@ -40,23 +40,6 @@
   color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --color-bg: #130d0c;
-    --color-surface: #211c1b;
-    --color-surface-raised: #2d2827;
-    --color-text: #fcf8f6;
-    --color-text-muted: #a39f9d;
-    --color-border: #393433;
-    --color-accent: #6fbf98;
-    --color-on-accent: #0b0b0c;
-    --color-error: #ff8a80;
-    --color-success: #7bd88f;
-
-    color-scheme: dark;
-  }
-}
-
 @theme inline {
   --color-bg: var(--color-bg);
   --color-surface: var(--color-surface);
