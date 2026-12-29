@@ -1,3 +1,4 @@
+import type { SeoSettings } from '@/features/public/types';
 import type { BlockType, PageLayout } from '@/lib/db';
 
 export interface EditorProfile {
@@ -16,6 +17,8 @@ export interface EditorPageSettings {
   corner: string;
   layout: PageLayout;
   published: boolean;
+  seo?: SeoSettings;
+  favicon_url?: string | null;
 }
 
 export interface EditorBlock {

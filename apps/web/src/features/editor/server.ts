@@ -15,7 +15,7 @@ export async function loadEditorDraft(userId: string): Promise<EditorDraft | nul
     if (!profile) return null;
 
     const pageRes = await client.query<PageRow>(
-      'SELECT id, profile_id, theme, font, corner, layout, published FROM pages WHERE profile_id = $1 LIMIT 1',
+      'SELECT id, profile_id, theme, font, corner, layout, seo, favicon_url, published FROM pages WHERE profile_id = $1 LIMIT 1',
       [userId],
     );
     const page = pageRes.rows[0];
@@ -42,6 +42,8 @@ export async function loadEditorDraft(userId: string): Promise<EditorDraft | nul
         corner: page.corner,
         layout: page.layout,
         published: page.published,
+        seo: (page.seo as EditorDraft['page']['seo']) ?? {},
+        favicon_url: page.favicon_url ?? null,
       },
       blocks: blocksRes.rows.map((block) => ({
         id: block.id,
