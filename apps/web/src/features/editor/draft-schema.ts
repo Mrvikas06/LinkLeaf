@@ -1,16 +1,28 @@
 import { z } from 'zod';
+import { imageBlockSchema } from '@/features/blocks/image/schema';
 import { linkBlockSchema } from '@/features/blocks/link/schema';
+import { musicBlockSchema } from '@/features/blocks/music/schema';
+import { offerBlockSchema } from '@/features/blocks/offer/schema';
+import { videoBlockSchema } from '@/features/blocks/video/schema';
+import { visualCardBlockSchema } from '@/features/blocks/visual_card/schema';
 import { profileUpdateSchema } from './schemas';
 import { seoSchema } from './seo-schema';
 import { socialsSchema } from './socials-schema';
 
-export const draftBlockSchema = z.object({
+const baseBlock = {
   id: z.string().uuid('Invalid block ID'),
-  type: z.literal('link'),
   position: z.number().int().min(0),
   visible: z.boolean(),
-  data: linkBlockSchema,
-});
+};
+
+export const draftBlockSchema = z.discriminatedUnion('type', [
+  z.object({ ...baseBlock, type: z.literal('link'), data: linkBlockSchema }),
+  z.object({ ...baseBlock, type: z.literal('visual_card'), data: visualCardBlockSchema }),
+  z.object({ ...baseBlock, type: z.literal('video'), data: videoBlockSchema }),
+  z.object({ ...baseBlock, type: z.literal('music'), data: musicBlockSchema }),
+  z.object({ ...baseBlock, type: z.literal('image'), data: imageBlockSchema }),
+  z.object({ ...baseBlock, type: z.literal('offer'), data: offerBlockSchema }),
+]);
 
 export const draftSaveSchema = z.object({
   profile: profileUpdateSchema.extend({
