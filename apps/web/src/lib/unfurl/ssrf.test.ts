@@ -43,7 +43,9 @@ describe('assertSafePublicUrl', () => {
     await expect(assertSafePublicUrl('file:///etc/passwd')).rejects.toThrow(/http and https/i);
 
     await expect(
-      assertSafePublicUrl('https://rebind.example', async () => [{ address: '10.0.0.1', family: 4 }]),
+      assertSafePublicUrl('https://rebind.example', async () => [
+        { address: '10.0.0.1', family: 4 },
+      ]),
     ).rejects.toThrow(/private IP/i);
   });
 

@@ -7,7 +7,9 @@ describe('checkRateLimit', () => {
     const start = 1_000_000;
 
     expect(checkRateLimit({ key, limit: 2, windowMs: 10_000, now: start }).allowed).toBe(true);
-    expect(checkRateLimit({ key, limit: 2, windowMs: 10_000, now: start + 100 }).allowed).toBe(true);
+    expect(checkRateLimit({ key, limit: 2, windowMs: 10_000, now: start + 100 }).allowed).toBe(
+      true,
+    );
     expect(checkRateLimit({ key, limit: 2, windowMs: 10_000, now: start + 200 }).allowed).toBe(
       false,
     );

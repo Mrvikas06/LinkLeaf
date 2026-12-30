@@ -6,7 +6,8 @@ const optionalImageSchema = z
   .trim()
   .max(2048, 'Image URL is too long')
   .refine(
-    (val) => val === '' || val.startsWith('/api/uploads/') || safeHttpUrlSchema.safeParse(val).success,
+    (val) =>
+      val === '' || val.startsWith('/api/uploads/') || safeHttpUrlSchema.safeParse(val).success,
     { message: 'Image URL must be an http/https URL or uploaded media path' },
   )
   .optional()

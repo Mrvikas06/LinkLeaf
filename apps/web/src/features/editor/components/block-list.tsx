@@ -119,16 +119,36 @@ export function BlockList({ blocks, onChange, onDeleteBlock }: BlockListProps) {
           >
             + Visual card
           </Button>
-          <Button type="button" variant="secondary" size="sm" onClick={() => handleAddBlock('video')}>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => handleAddBlock('video')}
+          >
             + Video
           </Button>
-          <Button type="button" variant="secondary" size="sm" onClick={() => handleAddBlock('music')}>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => handleAddBlock('music')}
+          >
             + Music
           </Button>
-          <Button type="button" variant="secondary" size="sm" onClick={() => handleAddBlock('image')}>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => handleAddBlock('image')}
+          >
             + Image
           </Button>
-          <Button type="button" variant="secondary" size="sm" onClick={() => handleAddBlock('offer')}>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => handleAddBlock('offer')}
+          >
             + Offer
           </Button>
         </div>

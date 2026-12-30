@@ -24,7 +24,10 @@ function parseIpv4Octets(ip: string): [number, number, number, number] | null {
  * Returns true if an IPv4 or IPv6 address belongs to a private, loopback, link-local, or reserved range.
  */
 export function isPrivateIp(rawIp: string): boolean {
-  const ip = rawIp.trim().toLowerCase().replace(/^\[|\]$/g, '');
+  const ip = rawIp
+    .trim()
+    .toLowerCase()
+    .replace(/^\[|\]$/g, '');
   if (!ip) return true;
 
   if (ip.startsWith('::ffff:')) {
@@ -56,7 +59,12 @@ export function isPrivateIp(rawIp: string): boolean {
   if (family === 6) {
     if (ip === '::' || ip === '::1') return true;
     if (ip.startsWith('fc') || ip.startsWith('fd')) return true; // fc00::/7 ULA
-    if (ip.startsWith('fe8') || ip.startsWith('fe9') || ip.startsWith('fea') || ip.startsWith('feb')) {
+    if (
+      ip.startsWith('fe8') ||
+      ip.startsWith('fe9') ||
+      ip.startsWith('fea') ||
+      ip.startsWith('feb')
+    ) {
       return true; // fe80::/10 link-local
     }
     return false;
@@ -69,7 +77,10 @@ export function isPrivateIp(rawIp: string): boolean {
  * Returns true if a hostname targets local or internal network infrastructure.
  */
 export function isBlockedHostname(rawHost: string): boolean {
-  const host = rawHost.trim().toLowerCase().replace(/^\[|\]$/g, '');
+  const host = rawHost
+    .trim()
+    .toLowerCase()
+    .replace(/^\[|\]$/g, '');
   if (!host) return true;
   if (BLOCKED_HOSTNAMES.has(host)) return true;
   if (
@@ -83,7 +94,9 @@ export function isBlockedHostname(rawHost: string): boolean {
   return false;
 }
 
-async function defaultLookup(hostname: string): Promise<Array<{ address: string; family: number }>> {
+async function defaultLookup(
+  hostname: string,
+): Promise<Array<{ address: string; family: number }>> {
   return lookup(hostname, { all: true });
 }
 
