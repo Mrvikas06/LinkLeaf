@@ -51,3 +51,9 @@
 - **Tag-Based Caching**: `getCachedPublicPage` wraps the loader with `unstable_cache` tagged `public-page:<username>`; `POST /api/editor/publish` calls `revalidateTag(..., 'max')` and `revalidatePath('/[username]')`.
 - **SEO & Custom Favicons**: `SeoForm` + `PUT /api/editor/draft` persist custom `seo` (`title`, `description`, `noIndex`) and `favicon_url`. `POST /api/uploads/favicon` stores validated `<= 2 MB` images in the existing `media` bucket so `009_uploads.sql` RLS and size constraints apply automatically.
 - **Dynamic OpenGraph Images**: `apps/web/src/app/[username]/opengraph-image.tsx` renders a `1200x630` PNG card with `next/og` `ImageResponse` in Linkleaf's warm paper palette (`#F7F1E3`, `#FDF9EE`, `#242320`, `#2F6B4F`).
+
+## Day 8: Rich Blocks & Safe URL Unfurling
+
+- **Modular Block Folders**: Added `visual_card`, `video`, `music`, `image`, and `offer` under `apps/web/src/features/blocks/<type>/`, each with `schema.ts`, `form.tsx`, and `view.tsx`, dispatched uniformly by `BlockRenderer` and validated as a discriminated union in `draftSaveSchema`.
+- **Embed Allowlists**: `parseVideoEmbedUrl` (YouTube `youtube-nocookie.com`, Vimeo `player.vimeo.com`) and `parseMusicEmbedUrl` (Spotify, SoundCloud) reject arbitrary iframe origins.
+- **SSRF-Hardened URL Unfurling**: `POST /api/unfurl` is authenticated, rate-limited (20 req/min/user via `checkRateLimit`), and calls `unfurlUrl` which validates DNS + IPv4/IPv6 ranges against private/loopback/metadata blocks on every manual redirect hop (max 3), enforces a 4s timeout, and caps response bodies at 512 KB.
