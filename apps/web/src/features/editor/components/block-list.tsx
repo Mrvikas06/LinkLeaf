@@ -15,13 +15,21 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { Button, Card } from '@/components/ui';
-import { LinkBlockForm, type LinkBlockData } from '@/features/blocks';
+import {
+  ImageBlockForm,
+  LinkBlockForm,
+  MusicBlockForm,
+  OfferBlockForm,
+  VideoBlockForm,
+  VisualCardBlockForm,
+} from '@/features/blocks';
 import {
   moveBlockByOffset,
   normalizeBlockPositions,
   reorderBlocks,
 } from '@/features/editor/reorder';
 import type { EditorBlock } from '@/features/editor/types';
+import type { BlockType } from '@/lib/db';
 import { SortableBlockCard } from './sortable-block-card';
 
 export interface BlockListProps {
@@ -39,23 +47,35 @@ export function BlockList({ blocks, onChange, onDeleteBlock }: BlockListProps) {
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
 
-  function handleAddLink() {
+  function handleAddBlock(type: BlockType) {
+    const defaults: Record<string, Record<string, unknown>> = {
+      link: { title: '', url: 'https://', subtitle: '' },
+      visual_card: { title: '', url: 'https://', subtitle: '', imageUrl: '' },
+      video: { title: '', url: '' },
+      music: { title: '', url: '' },
+      image: { imageUrl: '', alt: '', caption: '', linkUrl: '' },
+      offer: {
+        title: '',
+        description: '',
+        badge: '',
+        code: '',
+        ctaLabel: 'Claim offer',
+        url: 'https://',
+      },
+    };
+
     const newBlock: EditorBlock = {
       id: crypto.randomUUID(),
-      type: 'link',
+      type,
       position: blocks.length,
       visible: true,
-      data: { title: '', url: 'https://', subtitle: '' },
+      data: defaults[type] ?? {},
     };
     onChange([...blocks, newBlock]);
   }
 
-  function handleUpdateBlock(id: string, nextData: LinkBlockData) {
-    onChange(
-      blocks.map((block) =>
-        block.id === id ? { ...block, data: nextData as Record<string, unknown> } : block,
-      ),
-    );
+  function handleUpdateBlock(id: string, nextData: Record<string, unknown>) {
+    onChange(blocks.map((block) => (block.id === id ? { ...block, data: nextData } : block)));
   }
 
   function handleToggleVisible(id: string) {
@@ -87,9 +107,31 @@ export function BlockList({ blocks, onChange, onDeleteBlock }: BlockListProps) {
             Drag, use arrow buttons, hide, or delete blocks.
           </p>
         </div>
-        <Button type="button" onClick={handleAddLink}>
-          + Add link
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" size="sm" onClick={() => handleAddBlock('link')}>
+            + Add link
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => handleAddBlock('visual_card')}
+          >
+            + Visual card
+          </Button>
+          <Button type="button" variant="secondary" size="sm" onClick={() => handleAddBlock('video')}>
+            + Video
+          </Button>
+          <Button type="button" variant="secondary" size="sm" onClick={() => handleAddBlock('music')}>
+            + Music
+          </Button>
+          <Button type="button" variant="secondary" size="sm" onClick={() => handleAddBlock('image')}>
+            + Image
+          </Button>
+          <Button type="button" variant="secondary" size="sm" onClick={() => handleAddBlock('offer')}>
+            + Offer
+          </Button>
+        </div>
       </div>
 
       {allHidden && (
@@ -147,6 +189,59 @@ export function BlockList({ blocks, onChange, onDeleteBlock }: BlockListProps) {
                         title: String(block.data.title ?? ''),
                         url: String(block.data.url ?? ''),
                         subtitle: String(block.data.subtitle ?? ''),
+                      }}
+                      onChange={(nextData) => handleUpdateBlock(block.id, nextData)}
+                    />
+                  )}
+                  {block.type === 'visual_card' && (
+                    <VisualCardBlockForm
+                      data={{
+                        title: String(block.data.title ?? ''),
+                        url: String(block.data.url ?? ''),
+                        subtitle: String(block.data.subtitle ?? ''),
+                        imageUrl: String(block.data.imageUrl ?? ''),
+                      }}
+                      onChange={(nextData) => handleUpdateBlock(block.id, nextData)}
+                    />
+                  )}
+                  {block.type === 'video' && (
+                    <VideoBlockForm
+                      data={{
+                        title: String(block.data.title ?? ''),
+                        url: String(block.data.url ?? ''),
+                      }}
+                      onChange={(nextData) => handleUpdateBlock(block.id, nextData)}
+                    />
+                  )}
+                  {block.type === 'music' && (
+                    <MusicBlockForm
+                      data={{
+                        title: String(block.data.title ?? ''),
+                        url: String(block.data.url ?? ''),
+                      }}
+                      onChange={(nextData) => handleUpdateBlock(block.id, nextData)}
+                    />
+                  )}
+                  {block.type === 'image' && (
+                    <ImageBlockForm
+                      data={{
+                        imageUrl: String(block.data.imageUrl ?? ''),
+                        alt: String(block.data.alt ?? ''),
+                        caption: String(block.data.caption ?? ''),
+                        linkUrl: String(block.data.linkUrl ?? ''),
+                      }}
+                      onChange={(nextData) => handleUpdateBlock(block.id, nextData)}
+                    />
+                  )}
+                  {block.type === 'offer' && (
+                    <OfferBlockForm
+                      data={{
+                        title: String(block.data.title ?? ''),
+                        description: String(block.data.description ?? ''),
+                        badge: String(block.data.badge ?? ''),
+                        code: String(block.data.code ?? ''),
+                        ctaLabel: String(block.data.ctaLabel ?? 'Claim offer'),
+                        url: String(block.data.url ?? ''),
                       }}
                       onChange={(nextData) => handleUpdateBlock(block.id, nextData)}
                     />
