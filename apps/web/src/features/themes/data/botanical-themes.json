@@ -1,0 +1,162 @@
+[
+  {
+    "id": "moss-stone",
+    "name": "Moss & Stone",
+    "category": "botanical",
+    "mode": "light",
+    "colors": {
+      "bg": "#ECF1EC",
+      "surface": "#F7FAF7",
+      "surfaceRaised": "#E1E9E1",
+      "text": "#1A251D",
+      "textMuted": "#455449",
+      "border": "#B2C2B4",
+      "accent": "#276242",
+      "onAccent": "#FFFFFF"
+    }
+  },
+  {
+    "id": "coastal-mist",
+    "name": "Coastal Mist",
+    "category": "botanical",
+    "mode": "light",
+    "colors": {
+      "bg": "#EAF2F4",
+      "surface": "#F6FAFB",
+      "surfaceRaised": "#DFEBEE",
+      "text": "#16262B",
+      "textMuted": "#40565D",
+      "border": "#AFC3C9",
+      "accent": "#1E5F74",
+      "onAccent": "#FFFFFF"
+    }
+  },
+  {
+    "id": "cedar-bark",
+    "name": "Cedar Bark",
+    "category": "botanical",
+    "mode": "light",
+    "colors": {
+      "bg": "#F2ECE6",
+      "surface": "#FAF6F2",
+      "surfaceRaised": "#E7DFD7",
+      "text": "#261E18",
+      "textMuted": "#53453B",
+      "border": "#C5B7AA",
+      "accent": "#6B4226",
+      "onAccent": "#FFFFFF"
+    }
+  },
+  {
+    "id": "olive-grove",
+    "name": "Olive Grove",
+    "category": "botanical",
+    "mode": "light",
+    "colors": {
+      "bg": "#F1F2E6",
+      "surface": "#FAFBF3",
+      "surfaceRaised": "#E6E8D8",
+      "text": "#222417",
+      "textMuted": "#4E523C",
+      "border": "#C0C3AA",
+      "accent": "#4A6118",
+      "onAccent": "#FFFFFF"
+    }
+  },
+  {
+    "id": "lavender-salt",
+    "name": "Lavender Salt",
+    "category": "botanical",
+    "mode": "light",
+    "colors": {
+      "bg": "#F2EFF7",
+      "surface": "#FAF8FD",
+      "surfaceRaised": "#E8E3F0",
+      "text": "#201B2B",
+      "textMuted": "#4C445D",
+      "border": "#C0B6D0",
+      "accent": "#523A82",
+      "onAccent": "#FFFFFF"
+    }
+  },
+  {
+    "id": "rosehip-tea",
+    "name": "Rosehip Tea",
+    "category": "botanical",
+    "mode": "light",
+    "colors": {
+      "bg": "#F8ECEE",
+      "surface": "#FFF7F8",
+      "surfaceRaised": "#F0DFE2",
+      "text": "#2B181C",
+      "textMuted": "#5C3E44",
+      "border": "#D1B3B9",
+      "accent": "#8C2D42",
+      "onAccent": "#FFFFFF"
+    }
+  },
+  {
+    "id": "dune-sand",
+    "name": "Dune Sand",
+    "category": "botanical",
+    "mode": "light",
+    "colors": {
+      "bg": "#F4EFE6",
+      "surface": "#FCF9F3",
+      "surfaceRaised": "#EAE2D5",
+      "text": "#26211A",
+      "textMuted": "#554B3F",
+      "border": "#C7BBA8",
+      "accent": "#7A5228",
+      "onAccent": "#FFFFFF"
+    }
+  },
+  {
+    "id": "eucalyptus-dew",
+    "name": "Eucalyptus Dew",
+    "category": "botanical",
+    "mode": "light",
+    "colors": {
+      "bg": "#EBF3F0",
+      "surface": "#F6FBF9",
+      "surfaceRaised": "#DFECE7",
+      "text": "#162621",
+      "textMuted": "#3F574F",
+      "border": "#B0C7BF",
+      "accent": "#1E6652",
+      "onAccent": "#FFFFFF"
+    }
+  },
+  {
+    "id": "fjord-pebble",
+    "name": "Fjord Pebble",
+    "category": "botanical",
+    "mode": "light",
+    "colors": {
+      "bg": "#EDF0F5",
+      "surface": "#F8FAFD",
+      "surfaceRaised": "#E2E6EE",
+      "text": "#191F2C",
+      "textMuted": "#454E61",
+      "border": "#B6BFD0",
+      "accent": "#2E4E87",
+      "onAccent": "#FFFFFF"
+    }
+  },
+  {
+    "id": "apricot-linen",
+    "name": "Apricot Linen",
+    "category": "botanical",
+    "mode": "light",
+    "colors": {
+      "bg": "#FAF0E6",
+      "surface": "#FFF9F4",
+      "surfaceRaised": "#F2E4D6",
+      "text": "#2B1E14",
+      "textMuted": "#5A4637",
+      "border": "#D1BCA9",
+      "accent": "#914119",
+      "onAccent": "#FFFFFF"
+    }
+  }
+]
