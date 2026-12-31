@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { PageRenderer } from '@/features/blocks/components/page-renderer';
+import { buildThemeCssVars } from '@/features/themes';
 import type { PublicPageData } from '../types';
 
 export interface PublicProfileViewProps {
@@ -10,8 +11,13 @@ export interface PublicProfileViewProps {
  * Renders a published Linkleaf profile page with mobile-first framing and footer attribution.
  */
 export function PublicProfileView({ data }: PublicProfileViewProps) {
+  const themeVars = buildThemeCssVars(data.page);
+
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[var(--color-bg)] text-[var(--color-text)]">
+    <div
+      style={themeVars}
+      className="min-h-screen overflow-x-hidden bg-[var(--color-bg)] text-[var(--color-text)]"
+    >
       <a
         href="#public-profile-main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[10px] focus:bg-[var(--color-surface)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--color-text)] focus:outline-3 focus:outline-[var(--color-accent)]"
