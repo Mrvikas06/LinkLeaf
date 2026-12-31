@@ -1,0 +1,162 @@
+[
+  {
+    "id": "nocturne-sage",
+    "name": "Nocturne Sage",
+    "category": "night",
+    "mode": "dark",
+    "colors": {
+      "bg": "#130D0C",
+      "surface": "#211C1B",
+      "surfaceRaised": "#2D2827",
+      "text": "#FCF8F6",
+      "textMuted": "#B5B0AD",
+      "border": "#393433",
+      "accent": "#6FBF98",
+      "onAccent": "#0B0B0C"
+    }
+  },
+  {
+    "id": "midnight-ink",
+    "name": "Midnight Ink",
+    "category": "night",
+    "mode": "dark",
+    "colors": {
+      "bg": "#0E131B",
+      "surface": "#18202C",
+      "surfaceRaised": "#222C3B",
+      "text": "#F5F8FC",
+      "textMuted": "#A8B3C4",
+      "border": "#323F52",
+      "accent": "#7CB4F0",
+      "onAccent": "#09111A"
+    }
+  },
+  {
+    "id": "obsidian-amber",
+    "name": "Obsidian Amber",
+    "category": "night",
+    "mode": "dark",
+    "colors": {
+      "bg": "#14110E",
+      "surface": "#211C17",
+      "surfaceRaised": "#2E2720",
+      "text": "#FBF7F2",
+      "textMuted": "#B8AEA2",
+      "border": "#423930",
+      "accent": "#E6A85C",
+      "onAccent": "#140E06"
+    }
+  },
+  {
+    "id": "pine-shadow",
+    "name": "Pine Shadow",
+    "category": "night",
+    "mode": "dark",
+    "colors": {
+      "bg": "#0E1612",
+      "surface": "#17231D",
+      "surfaceRaised": "#213029",
+      "text": "#F4FAF6",
+      "textMuted": "#A5B8AE",
+      "border": "#30443A",
+      "accent": "#73C997",
+      "onAccent": "#08140D"
+    }
+  },
+  {
+    "id": "velvet-plum",
+    "name": "Velvet Plum",
+    "category": "night",
+    "mode": "dark",
+    "colors": {
+      "bg": "#171018",
+      "surface": "#241A26",
+      "surfaceRaised": "#312433",
+      "text": "#FCF6FD",
+      "textMuted": "#B8A8BC",
+      "border": "#453449",
+      "accent": "#D49CE0",
+      "onAccent": "#16091A"
+    }
+  },
+  {
+    "id": "charcoal-coral",
+    "name": "Charcoal Coral",
+    "category": "night",
+    "mode": "dark",
+    "colors": {
+      "bg": "#141416",
+      "surface": "#202024",
+      "surfaceRaised": "#2C2C32",
+      "text": "#F8F8FA",
+      "textMuted": "#AEAEB8",
+      "border": "#3D3D45",
+      "accent": "#F08E80",
+      "onAccent": "#1A0A08"
+    }
+  },
+  {
+    "id": "deep-teal",
+    "name": "Deep Teal",
+    "category": "night",
+    "mode": "dark",
+    "colors": {
+      "bg": "#0D1719",
+      "surface": "#162427",
+      "surfaceRaised": "#1F3135",
+      "text": "#F2FAFB",
+      "textMuted": "#A3B9BD",
+      "border": "#2E454A",
+      "accent": "#6BC9D4",
+      "onAccent": "#061517"
+    }
+  },
+  {
+    "id": "espresso-roast",
+    "name": "Espresso Roast",
+    "category": "night",
+    "mode": "dark",
+    "colors": {
+      "bg": "#17120F",
+      "surface": "#241C18",
+      "surfaceRaised": "#312722",
+      "text": "#FBF6F2",
+      "textMuted": "#B8ACA5",
+      "border": "#453932",
+      "accent": "#D9A78B",
+      "onAccent": "#1A0F0A"
+    }
+  },
+  {
+    "id": "graphite-lime",
+    "name": "Graphite Lime",
+    "category": "night",
+    "mode": "dark",
+    "colors": {
+      "bg": "#121412",
+      "surface": "#1D201D",
+      "surfaceRaised": "#282C28",
+      "text": "#F6F8F5",
+      "textMuted": "#ABB2A8",
+      "border": "#393F39",
+      "accent": "#A7D46F",
+      "onAccent": "#0D1405"
+    }
+  },
+  {
+    "id": "monochrome-dark",
+    "name": "Monochrome Night",
+    "category": "night",
+    "mode": "dark",
+    "colors": {
+      "bg": "#111111",
+      "surface": "#1C1C1C",
+      "surfaceRaised": "#272727",
+      "text": "#F7F7F7",
+      "textMuted": "#B0B0B0",
+      "border": "#3A3A3A",
+      "accent": "#E5E5E5",
+      "onAccent": "#111111"
+    }
+  }
+]
