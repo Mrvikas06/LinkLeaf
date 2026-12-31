@@ -5,6 +5,7 @@ import { Button, Toast } from '@/components/ui';
 import { useAutosave } from '@/features/editor/hooks/use-autosave';
 import { useUndoDelete } from '@/features/editor/hooks/use-undo-delete';
 import type { EditorDraft } from '@/features/editor/types';
+import { AppearancePanel } from '@/features/themes/components/appearance-panel';
 import { AvatarUpload } from './avatar-upload';
 import { BlockList } from './block-list';
 import { EditorShell } from './editor-shell';
@@ -39,6 +40,10 @@ export function EditorWorkspace({ initialDraft }: { initialDraft: EditorDraft })
           socials: nextDraft.profile.socials,
         },
         page: {
+          theme: nextDraft.page.theme,
+          font: nextDraft.page.font,
+          corner: nextDraft.page.corner,
+          layout: nextDraft.page.layout,
           seo: nextDraft.page.seo ?? {},
           favicon_url: nextDraft.page.favicon_url ?? null,
         },
@@ -147,6 +152,27 @@ export function EditorWorkspace({ initialDraft }: { initialDraft: EditorDraft })
             blocks={draft.blocks}
             onChange={(blocks) => setDraft((prev) => ({ ...prev, blocks }))}
             onDeleteBlock={(block, index) => recordDelete(block, index)}
+          />
+
+          <AppearancePanel
+            appearance={{
+              theme: draft.page.theme,
+              font: draft.page.font,
+              corner: draft.page.corner,
+              layout: draft.page.layout,
+            }}
+            savedAppearance={{
+              theme: initialDraft.page.theme,
+              font: initialDraft.page.font,
+              corner: initialDraft.page.corner,
+              layout: initialDraft.page.layout,
+            }}
+            onChange={(nextAppearance) =>
+              setDraft((prev) => ({
+                ...prev,
+                page: { ...prev.page, ...nextAppearance },
+              }))
+            }
           />
 
           <SeoForm
