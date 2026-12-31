@@ -5,6 +5,7 @@ import { musicBlockSchema } from '@/features/blocks/music/schema';
 import { offerBlockSchema } from '@/features/blocks/offer/schema';
 import { videoBlockSchema } from '@/features/blocks/video/schema';
 import { visualCardBlockSchema } from '@/features/blocks/visual_card/schema';
+import { appearanceSchema } from '@/features/themes';
 import { profileUpdateSchema } from './schemas';
 import { seoSchema } from './seo-schema';
 import { socialsSchema } from './socials-schema';
@@ -28,8 +29,9 @@ export const draftSaveSchema = z.object({
   profile: profileUpdateSchema.extend({
     socials: socialsSchema.optional(),
   }),
-  page: z
-    .object({
+  page: appearanceSchema
+    .partial()
+    .extend({
       seo: seoSchema.optional(),
       favicon_url: z.string().nullable().optional(),
     })
