@@ -54,14 +54,30 @@ export async function PUT(request: Request) {
         throw new Error('Page not found');
       }
 
-      if (cleanedSeo !== undefined || page?.favicon_url !== undefined) {
+      const hasPageUpdates =
+        cleanedSeo !== undefined ||
+        page?.favicon_url !== undefined ||
+        page?.theme !== undefined ||
+        page?.font !== undefined ||
+        page?.corner !== undefined ||
+        page?.layout !== undefined;
+
+      if (hasPageUpdates) {
         await client.query(
           `UPDATE pages
-           SET seo = COALESCE($2::jsonb, seo),
-               favicon_url = CASE WHEN $3::boolean THEN $4 ELSE favicon_url END
+           SET theme = COALESCE($2, theme),
+               font = COALESCE($3, font),
+               corner = COALESCE($4, corner),
+               layout = COALESCE($5, layout),
+               seo = COALESCE($6::jsonb, seo),
+               favicon_url = CASE WHEN $7::boolean THEN $8 ELSE favicon_url END
            WHERE id = $1`,
           [
             pageId,
+            page?.theme ?? null,
+            page?.font ?? null,
+            page?.corner ?? null,
+            page?.layout ?? null,
             cleanedSeo !== undefined ? JSON.stringify(cleanedSeo) : null,
             page?.favicon_url !== undefined,
             page?.favicon_url ?? null,
