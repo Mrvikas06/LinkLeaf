@@ -21,10 +21,7 @@ export const TITLE_FONTS: readonly FontDefinition[] = [
   },
 ] as const;
 
-export const TITLE_FONT_IDS = TITLE_FONTS.map((font) => font.id) as [
-  TitleFontId,
-  ...TitleFontId[],
-];
+export const TITLE_FONT_IDS = TITLE_FONTS.map((font) => font.id) as [TitleFontId, ...TitleFontId[]];
 
 /**
  * Resolves a title font ID to its FontDefinition, defaulting to Newsreader.
