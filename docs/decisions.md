@@ -57,3 +57,9 @@
 - **Modular Block Folders**: Added `visual_card`, `video`, `music`, `image`, and `offer` under `apps/web/src/features/blocks/<type>/`, each with `schema.ts`, `form.tsx`, and `view.tsx`, dispatched uniformly by `BlockRenderer` and validated as a discriminated union in `draftSaveSchema`.
 - **Embed Allowlists**: `parseVideoEmbedUrl` (YouTube `youtube-nocookie.com`, Vimeo `player.vimeo.com`) and `parseMusicEmbedUrl` (Spotify, SoundCloud) reject arbitrary iframe origins.
 - **SSRF-Hardened URL Unfurling**: `POST /api/unfurl` is authenticated, rate-limited (20 req/min/user via `checkRateLimit`), and calls `unfurlUrl` which validates DNS + IPv4/IPv6 ranges against private/loopback/metadata blocks on every manual redirect hop (max 3), enforces a 4s timeout, and caps response bodies at 512 KB.
+
+## Day 9: Theme Engine & Appearance Customization
+
+- **30 Original JSON Themes**: Organized into `editorial-themes.json`, `botanical-themes.json`, and `night-themes.json` (10 each) and validated by `contrast.test.ts` so every theme passes WCAG AA (`>= 4.5:1`) across text, muted text, accent, and on-accent pairs.
+- **Fonts, Corners & Layouts**: Added 3 title fonts (`newsreader`, `instrument-sans`, `geist-mono`), 20 corner styles mapping to `--radius-button`, `--radius-card`, and `--radius-input`, and `plain` vs `card` layout switching in `PageRenderer`.
+- **Live Preview Before Saving**: `buildThemeCssVars` applies inline CSS custom properties to `PageRenderer`, `PhonePreview`, and `PublicProfileView` so `AppearancePanel` previews changes immediately and persists them via debounced autosave and immutable publish snapshots.
