@@ -1,8 +1,11 @@
 import { z } from 'zod';
+import { contactBlockSchema } from '@/features/blocks/contact/schema';
+import { downloadBlockSchema } from '@/features/blocks/download/schema';
 import { imageBlockSchema } from '@/features/blocks/image/schema';
 import { linkBlockSchema } from '@/features/blocks/link/schema';
 import { musicBlockSchema } from '@/features/blocks/music/schema';
 import { offerBlockSchema } from '@/features/blocks/offer/schema';
+import { pdfResumeBlockSchema } from '@/features/blocks/pdf_resume/schema';
 import { videoBlockSchema } from '@/features/blocks/video/schema';
 import { visualCardBlockSchema } from '@/features/blocks/visual_card/schema';
 import { appearanceSchema } from '@/features/themes';
@@ -23,6 +26,9 @@ export const draftBlockSchema = z.discriminatedUnion('type', [
   z.object({ ...baseBlock, type: z.literal('music'), data: musicBlockSchema }),
   z.object({ ...baseBlock, type: z.literal('image'), data: imageBlockSchema }),
   z.object({ ...baseBlock, type: z.literal('offer'), data: offerBlockSchema }),
+  z.object({ ...baseBlock, type: z.literal('pdf_resume'), data: pdfResumeBlockSchema }),
+  z.object({ ...baseBlock, type: z.literal('download'), data: downloadBlockSchema }),
+  z.object({ ...baseBlock, type: z.literal('contact'), data: contactBlockSchema }),
 ]);
 
 export const draftSaveSchema = z.object({
