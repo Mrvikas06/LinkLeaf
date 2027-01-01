@@ -63,3 +63,9 @@
 - **30 Original JSON Themes**: Organized into `editorial-themes.json`, `botanical-themes.json`, and `night-themes.json` (10 each) and validated by `contrast.test.ts` so every theme passes WCAG AA (`>= 4.5:1`) across text, muted text, accent, and on-accent pairs.
 - **Fonts, Corners & Layouts**: Added 3 title fonts (`newsreader`, `instrument-sans`, `geist-mono`), 20 corner styles mapping to `--radius-button`, `--radius-card`, and `--radius-input`, and `plain` vs `card` layout switching in `PageRenderer`.
 - **Live Preview Before Saving**: `buildThemeCssVars` applies inline CSS custom properties to `PageRenderer`, `PhonePreview`, and `PublicProfileView` so `AppearancePanel` previews changes immediately and persists them via debounced autosave and immutable publish snapshots.
+
+## Day 10: Files, Downloads, Contact & Inbox
+
+- **PDF Resume Preview**: `POST /api/uploads/pdf` validates `<= 5 MB` PDFs via magic bytes into the `downloads` bucket; `GET /api/resume/[...key]` serves PDFs inline (`Content-Disposition: inline`) only when referenced by a visible published `pdf_resume` block or the owner.
+- **Email-Delivered Downloads**: `POST /api/uploads/download` accepts PDFs (`<= 5 MB`) or images (`<= 2 MB`). `POST /api/download` rate-limits by IP and email, records the lead in `leads`, signs a 24-hour HMAC-SHA256 token (`signDownloadToken`), and emails the link via Resend REST API (`sendDownloadEmail`, with a console fallback when `RESEND_API_KEY` is unset). `GET /api/download?token=...` verifies the token and streams the private file as an attachment.
+- **Contact Form & Inbox**: `ContactBlockView` submits to `POST /api/contact` with Zod validation, a hidden honeypot field (`website`), and IP rate limiting (5 req / 10 min), storing messages in `messages`. Creators manage read/unread state and deletion in `/inbox` via `withUserContext` + RLS.
