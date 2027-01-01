@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PageRenderer } from '@/features/blocks/components/page-renderer';
+import { TrackedPublicPage } from '@/features/analytics/components/analytics-tracker';
 import { buildThemeCssVars } from '@/features/themes';
 import type { PublicPageData } from '../types';
 
@@ -27,7 +27,7 @@ export function PublicProfileView({ data }: PublicProfileViewProps) {
 
       <div className="mx-auto flex min-h-screen w-full max-w-xl flex-col justify-between px-4 py-8 sm:px-6 sm:py-12">
         <main id="public-profile-main" className="w-full min-w-0">
-          <PageRenderer profile={data.profile} page={data.page} blocks={data.blocks} />
+          <TrackedPublicPage data={data} />
         </main>
 
         <footer className="mt-12 pt-6 text-center">
