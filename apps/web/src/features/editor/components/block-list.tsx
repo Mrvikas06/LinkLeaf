@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import {
   DndContext,
   KeyboardSensor,
@@ -45,6 +46,7 @@ export interface BlockListProps {
  * Drag-and-drop and keyboard-sortable list of editor blocks.
  */
 export function BlockList({ blocks, onChange, onDeleteBlock }: BlockListProps) {
+  const dndContextId = useId();
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
@@ -213,6 +215,7 @@ export function BlockList({ blocks, onChange, onDeleteBlock }: BlockListProps) {
         </Card>
       ) : (
         <DndContext
+          id={dndContextId}
           sensors={sensors}
           collisionDetection={closestCenter}
           onDragEnd={handleDragEnd}
