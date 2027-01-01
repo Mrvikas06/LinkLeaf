@@ -69,3 +69,9 @@
 - **PDF Resume Preview**: `POST /api/uploads/pdf` validates `<= 5 MB` PDFs via magic bytes into the `downloads` bucket; `GET /api/resume/[...key]` serves PDFs inline (`Content-Disposition: inline`) only when referenced by a visible published `pdf_resume` block or the owner.
 - **Email-Delivered Downloads**: `POST /api/uploads/download` accepts PDFs (`<= 5 MB`) or images (`<= 2 MB`). `POST /api/download` rate-limits by IP and email, records the lead in `leads`, signs a 24-hour HMAC-SHA256 token (`signDownloadToken`), and emails the link via Resend REST API (`sendDownloadEmail`, with a console fallback when `RESEND_API_KEY` is unset). `GET /api/download?token=...` verifies the token and streams the private file as an attachment.
 - **Contact Form & Inbox**: `ContactBlockView` submits to `POST /api/contact` with Zod validation, a hidden honeypot field (`website`), and IP rate limiting (5 req / 10 min), storing messages in `messages`. Creators manage read/unread state and deletion in `/inbox` via `withUserContext` + RLS.
+
+## Day 11: Privacy-First Analytics
+
+- **Cookieless Daily Salted Hashing**: `computeVisitorHash` hashes `IP | User-Agent` with a daily UTC-rotating HMAC-SHA256 salt derived from `ANALYTICS_SALT_SECRET` (fallback `AUTH_SECRET`). Neither raw IPs nor cookies are stored.
+- **Bot Filtering & Rate Limiting**: `POST /api/track` rate-limits at 120 req/min/IP and silently drops known crawlers, link previewers, and empty User-Agents via `isBotUserAgent`.
+- **Dashboard & Date Filters**: `/analytics` queries `events` via `withUserContext` (RLS-enforced) and aggregates views, unique visitors, clicks, CTR, top links, normalized referrers, and 2-letter ISO country codes across `today`, `7d`, `30d`, and `all`.
