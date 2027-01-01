@@ -6,7 +6,9 @@ describe('sendDownloadEmail', () => {
     const prevKey = process.env.RESEND_API_KEY;
     process.env.RESEND_API_KEY = 're_test_123';
 
-    const fakeFetch = vi.fn(async () => new Response(JSON.stringify({ id: 'msg_1' }), { status: 200 }));
+    const fakeFetch = vi.fn(
+      async () => new Response(JSON.stringify({ id: 'msg_1' }), { status: 200 }),
+    );
     const res = await sendDownloadEmail(
       {
         to: 'reader@example.com',

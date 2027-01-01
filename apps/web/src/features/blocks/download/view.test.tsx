@@ -4,7 +4,9 @@ import { DownloadBlockView } from './view';
 
 describe('DownloadBlockView', () => {
   it('submits visitor email to /api/download and shows confirmation', async () => {
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    const fetchMock = vi.fn(
+      async () => new Response(JSON.stringify({ ok: true }), { status: 200 }),
+    );
     vi.stubGlobal('fetch', fetchMock);
 
     render(
