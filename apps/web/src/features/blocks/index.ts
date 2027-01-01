@@ -1,6 +1,22 @@
 export { BlockRenderer, type BlockRendererProps } from './components/block-renderer';
 export { PageRenderer, type PageRendererProps } from './components/page-renderer';
 export {
+  ContactBlockForm,
+  ContactBlockView,
+  contactBlockSchema,
+  type ContactBlockData,
+  type ContactBlockFormProps,
+  type ContactBlockViewProps,
+} from './contact';
+export {
+  DownloadBlockForm,
+  DownloadBlockView,
+  downloadBlockSchema,
+  type DownloadBlockData,
+  type DownloadBlockFormProps,
+  type DownloadBlockViewProps,
+} from './download';
+export {
   ImageBlockForm,
   ImageBlockView,
   imageBlockSchema,
@@ -33,6 +49,14 @@ export {
   type OfferBlockFormProps,
   type OfferBlockViewProps,
 } from './offer';
+export {
+  PdfResumeBlockForm,
+  PdfResumeBlockView,
+  pdfResumeBlockSchema,
+  type PdfResumeBlockData,
+  type PdfResumeBlockFormProps,
+  type PdfResumeBlockViewProps,
+} from './pdf_resume';
 export {
   VideoBlockForm,
   VideoBlockView,
