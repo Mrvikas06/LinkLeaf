@@ -21,6 +21,7 @@ import { UndoDeleteBanner } from './undo-delete-banner';
 export function EditorWorkspace({ initialDraft }: { initialDraft: EditorDraft }) {
   const [draft, setDraft] = React.useState<EditorDraft>(initialDraft);
   const [publishing, setPublishing] = React.useState(false);
+  const [unpublishing, setUnpublishing] = React.useState(false);
   const [publishNotice, setPublishNotice] = React.useState<{
     variant: 'success' | 'error';
     message: string;
@@ -93,15 +94,64 @@ export function EditorWorkspace({ initialDraft }: { initialDraft: EditorDraft })
     }
   }
 
+  async function handleUnpublish() {
+    setPublishNotice(null);
+    setUnpublishing(true);
+    try {
+      const res = await fetch('/api/editor/unpublish', { method: 'POST' });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        setPublishNotice({
+          variant: 'error',
+          message: data.error ?? 'Could not unpublish page.',
+        });
+        return;
+      }
+
+      setDraft((prev) => ({
+        ...prev,
+        page: { ...prev.page, published: false },
+      }));
+      setPublishNotice({ variant: 'success', message: 'Page taken offline.' });
+    } catch {
+      setPublishNotice({
+        variant: 'error',
+        message: 'Network error while unpublishing.',
+      });
+    } finally {
+      setUnpublishing(false);
+    }
+  }
+
   return (
     <EditorShell
       initialDraft={draft}
       saveStatus={status}
       saveError={error}
       publishSlot={
-        <Button type="button" size="sm" loading={publishing} onClick={handlePublish}>
-          Publish
-        </Button>
+        <div className="flex items-center gap-2">
+          {draft.page.published && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              loading={unpublishing}
+              disabled={publishing}
+              onClick={handleUnpublish}
+            >
+              Unpublish
+            </Button>
+          )}
+          <Button
+            type="button"
+            size="sm"
+            loading={publishing}
+            disabled={unpublishing}
+            onClick={handlePublish}
+          >
+            Publish
+          </Button>
+        </div>
       }
       editorContent={
         <>
