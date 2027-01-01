@@ -79,7 +79,12 @@ export function PageRenderer({ profile, page, blocks, onBlockClick }: PageRender
           <p className="text-small text-[var(--color-text-muted)]">No links published yet.</p>
         ) : (
           visibleBlocks.map((block) => (
-            <BlockRenderer key={block.id} block={block} onBlockClick={onBlockClick} />
+            <BlockRenderer
+              key={block.id}
+              block={block}
+              pageId={page.id}
+              onBlockClick={onBlockClick}
+            />
           ))
         )}
       </div>
