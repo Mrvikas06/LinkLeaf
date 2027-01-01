@@ -61,7 +61,7 @@ export async function GET(_request: Request, context: { params: Promise<{ key: s
       'Content-Disposition': 'inline; filename="resume.pdf"',
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'SAMEORIGIN',
-      'Cache-Control': 'public, max-age=3600',
+      'Cache-Control': 'no-store',
     },
   });
 }

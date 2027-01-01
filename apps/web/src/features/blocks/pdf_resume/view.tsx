@@ -25,8 +25,8 @@ export function PdfResumeBlockView({ data, onClick }: PdfResumeBlockViewProps) {
 
   return (
     <div className="w-full overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-left text-[var(--color-text)] shadow-[var(--shadow-card)]">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-col gap-3">
+        <div className="min-w-0">
           <p className="text-base leading-snug font-semibold break-words">
             {data.title || 'Resume (PDF)'}
           </p>
@@ -37,7 +37,7 @@ export function PdfResumeBlockView({ data, onClick }: PdfResumeBlockViewProps) {
           ) : null}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setShowPreview((prev) => !prev)}
