@@ -16,10 +16,13 @@ import {
 } from '@dnd-kit/sortable';
 import { Button, Card } from '@/components/ui';
 import {
+  ContactBlockForm,
+  DownloadBlockForm,
   ImageBlockForm,
   LinkBlockForm,
   MusicBlockForm,
   OfferBlockForm,
+  PdfResumeBlockForm,
   VideoBlockForm,
   VisualCardBlockForm,
 } from '@/features/blocks';
@@ -61,6 +64,20 @@ export function BlockList({ blocks, onChange, onDeleteBlock }: BlockListProps) {
         code: '',
         ctaLabel: 'Claim offer',
         url: 'https://',
+      },
+      pdf_resume: { title: 'Resume (PDF)', subtitle: '', fileUrl: '' },
+      download: {
+        title: '',
+        description: '',
+        buttonLabel: 'Email me the file',
+        fileKey: '',
+        fileName: '',
+      },
+      contact: {
+        heading: 'Send me a note',
+        description: '',
+        submitLabel: 'Send message',
+        successMessage: 'Thanks! Your message has been sent.',
       },
     };
 
@@ -150,6 +167,30 @@ export function BlockList({ blocks, onChange, onDeleteBlock }: BlockListProps) {
             onClick={() => handleAddBlock('offer')}
           >
             + Offer
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => handleAddBlock('pdf_resume')}
+          >
+            + PDF Resume
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => handleAddBlock('download')}
+          >
+            + Download
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => handleAddBlock('contact')}
+          >
+            + Contact
           </Button>
         </div>
       </div>
@@ -262,6 +303,41 @@ export function BlockList({ blocks, onChange, onDeleteBlock }: BlockListProps) {
                         code: String(block.data.code ?? ''),
                         ctaLabel: String(block.data.ctaLabel ?? 'Claim offer'),
                         url: String(block.data.url ?? ''),
+                      }}
+                      onChange={(nextData) => handleUpdateBlock(block.id, nextData)}
+                    />
+                  )}
+                  {block.type === 'pdf_resume' && (
+                    <PdfResumeBlockForm
+                      data={{
+                        title: String(block.data.title ?? ''),
+                        subtitle: String(block.data.subtitle ?? ''),
+                        fileUrl: String(block.data.fileUrl ?? ''),
+                      }}
+                      onChange={(nextData) => handleUpdateBlock(block.id, nextData)}
+                    />
+                  )}
+                  {block.type === 'download' && (
+                    <DownloadBlockForm
+                      data={{
+                        title: String(block.data.title ?? ''),
+                        description: String(block.data.description ?? ''),
+                        buttonLabel: String(block.data.buttonLabel ?? 'Email me the file'),
+                        fileKey: String(block.data.fileKey ?? ''),
+                        fileName: String(block.data.fileName ?? ''),
+                      }}
+                      onChange={(nextData) => handleUpdateBlock(block.id, nextData)}
+                    />
+                  )}
+                  {block.type === 'contact' && (
+                    <ContactBlockForm
+                      data={{
+                        heading: String(block.data.heading ?? ''),
+                        description: String(block.data.description ?? ''),
+                        submitLabel: String(block.data.submitLabel ?? 'Send message'),
+                        successMessage: String(
+                          block.data.successMessage ?? 'Thanks! Your message has been sent.',
+                        ),
                       }}
                       onChange={(nextData) => handleUpdateBlock(block.id, nextData)}
                     />
