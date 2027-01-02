@@ -1,10 +1,21 @@
+import { FaqSection } from '@/features/marketing/components/faq-section';
+import { PersonaExamples } from '@/features/marketing/components/persona-examples';
+import { SiteFooter } from '@/features/marketing/components/site-footer';
+import { SiteHeader } from '@/features/marketing/components/site-header';
+import { ThemePlayground } from '@/features/marketing/components/theme-playground';
+import { UsernameClaimHero } from '@/features/marketing/components/username-claim-hero';
+
 export default function HomePage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center px-4 py-16 text-center">
-      <h1 className="text-4xl font-normal tracking-tight">Linkleaf</h1>
-      <p className="mt-4 max-w-md text-base leading-relaxed">
-        An open-source link-in-bio platform. Warm, editorial, and built for creators.
-      </p>
-    </main>
+    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)]">
+      <SiteHeader />
+      <main>
+        <UsernameClaimHero />
+        <PersonaExamples />
+        <ThemePlayground />
+        <FaqSection />
+      </main>
+      <SiteFooter />
+    </div>
   );
 }
