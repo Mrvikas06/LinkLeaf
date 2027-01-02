@@ -3,36 +3,58 @@ import { buildThemeCssVars } from '@/features/themes';
 import { PERSONA_EXAMPLES } from '../data';
 
 /**
- * Showcases fictional creator profiles rendered with the shared PageRenderer.
+ * Showcases fictional creator profiles inside framed preview cards using the shared PageRenderer.
  */
 export function PersonaExamples() {
   return (
-    <section id="examples" className="mx-auto max-w-6xl px-4 py-16">
+    <section id="examples" className="mx-auto max-w-6xl px-4 py-20">
       <div className="text-center">
-        <h2 className="font-serif text-[36px] leading-tight font-normal tracking-[-0.02em] text-[var(--color-text)] sm:text-[43px]">
+        <p className="font-mono text-xs font-medium tracking-[0.14em] text-[var(--color-accent)] uppercase">
+          Live renderer showcase
+        </p>
+        <h2 className="mt-3 font-serif text-[38px] leading-tight font-normal tracking-[-0.02em] text-[var(--color-text)] sm:text-[46px]">
           Made for every kind of creator
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-base text-[var(--color-text-muted)]">
-          Three fictional pages built with the exact same renderer you get in the editor.
+        <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-[var(--color-text-muted)]">
+          Three fictional pages rendered with the exact same component powering your live editor
+          preview and published URL.
         </p>
       </div>
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-3">
+      <div className="mt-14 grid gap-7 lg:grid-cols-3">
         {PERSONA_EXAMPLES.map((persona) => (
-          <div key={persona.id} className="flex flex-col gap-3">
-            <div
-              style={buildThemeCssVars(persona.page)}
-              className="flex-1 rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg)] p-3 shadow-[0_6px_20px_rgba(0,0,0,0.12)] transition-transform duration-200 ease-out hover:-translate-y-0.5"
-            >
-              <PageRenderer profile={persona.profile} page={persona.page} blocks={persona.blocks} />
+          <article key={persona.id} className="group flex flex-col gap-3">
+            <div className="flex flex-1 flex-col overflow-hidden rounded-[22px] border-2 border-[var(--color-text)] bg-[var(--color-surface)] shadow-[6px_6px_0_var(--color-text)] transition-transform duration-200 ease-out group-hover:-translate-y-1.5">
+              <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-surface-raised)] px-4 py-2.5">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]" />
+                  <span className="h-2.5 w-2.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]" />
+                  <span className="h-2.5 w-2.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]" />
+                </div>
+                <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--color-text-muted)]">
+                  linkleaf/{persona.profile.username}
+                </span>
+              </div>
+
+              <div
+                style={buildThemeCssVars(persona.page)}
+                className="flex-1 bg-[var(--color-bg)] p-3 sm:p-4"
+              >
+                <PageRenderer
+                  profile={persona.profile}
+                  page={persona.page}
+                  blocks={persona.blocks}
+                />
+              </div>
             </div>
-            <p className="text-center text-sm text-[var(--color-text-muted)]">
-              <strong className="font-medium text-[var(--color-text)]">
+
+            <div className="px-1 text-center">
+              <p className="text-sm font-semibold text-[var(--color-text)]">
                 {persona.profile.name}
-              </strong>{' '}
-              &mdash; {persona.role}
-            </p>
-          </div>
+              </p>
+              <p className="text-xs text-[var(--color-text-muted)]">{persona.role}</p>
+            </div>
+          </article>
         ))}
       </div>
     </section>
