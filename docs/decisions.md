@@ -75,3 +75,9 @@
 - **Cookieless Daily Salted Hashing**: `computeVisitorHash` hashes `IP | User-Agent` with a daily UTC-rotating HMAC-SHA256 salt derived from `ANALYTICS_SALT_SECRET` (fallback `AUTH_SECRET`). Neither raw IPs nor cookies are stored.
 - **Bot Filtering & Rate Limiting**: `POST /api/track` rate-limits at 120 req/min/IP and silently drops known crawlers, link previewers, and empty User-Agents via `isBotUserAgent`.
 - **Dashboard & Date Filters**: `/analytics` queries `events` via `withUserContext` (RLS-enforced) and aggregates views, unique visitors, clicks, CTR, top links, normalized referrers, and 2-letter ISO country codes across `today`, `7d`, `30d`, and `all`.
+
+## Day 12: Landing Page & Legal Pages
+
+- **Original Editorial Landing Page**: Built `SiteHeader`, `UsernameClaimHero`, `PersonaExamples` (3 fictional creators rendered with the real shared `PageRenderer`), `ThemePlayground`, `FaqSection`, and `SiteFooter`.
+- **Carrying Design Choice Into Signup**: `buildSignupHref` encodes optional `username`, `theme`, `font`, `corner`, and `layout` into `/signup?...`; `DesignChoiceSaver` persists them in `sessionStorage` and displays a confirmation pill on `/signup`.
+- **Legal & Info Pages**: Updated `/about`, `/contact`, `/privacy`, and `/terms` with original copy and consistent navigation framing.
